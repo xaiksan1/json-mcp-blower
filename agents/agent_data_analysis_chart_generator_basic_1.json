@@ -1,0 +1,35 @@
+{
+  "id": "6a5c7499ea00",
+  "name": "Chart Generator (Basic)",
+  "category": "data_analysis",
+  "template": "chart_generator",
+  "tier": "basic",
+  "created_at": "2025-12-17T19:47:45.331690",
+  "description": "Generates charts, graphs, and visualizations from CSV/JSON",
+  "tools": [
+    "parse_data",
+    "generate_chart",
+    "export_image"
+  ],
+  "pricing": {
+    "monthly": 29,
+    "annual": 348,
+    "annual_with_discount": 295
+  },
+  "features": {
+    "count": 3,
+    "list": [
+      "parse_data",
+      "generate_chart",
+      "export_image"
+    ]
+  },
+  "marketplace": {
+    "gumroad": true,
+    "stripe": true,
+    "api_gateway": true,
+    "published": false
+  },
+  "generation": 1,
+  "estimated_value": 29
+}

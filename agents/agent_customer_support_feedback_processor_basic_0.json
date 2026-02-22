@@ -1,0 +1,35 @@
+{
+  "id": "8d4799af2054",
+  "name": "Feedback Processor (Basic)",
+  "category": "customer_support",
+  "template": "feedback_processor",
+  "tier": "basic",
+  "created_at": "2025-12-17T19:47:45.329495",
+  "description": "Processes and summarizes customer feedback",
+  "tools": [
+    "extract_insights",
+    "categorize_feedback",
+    "create_report"
+  ],
+  "pricing": {
+    "monthly": 49,
+    "annual": 588,
+    "annual_with_discount": 499
+  },
+  "features": {
+    "count": 3,
+    "list": [
+      "extract_insights",
+      "categorize_feedback",
+      "create_report"
+    ]
+  },
+  "marketplace": {
+    "gumroad": true,
+    "stripe": true,
+    "api_gateway": true,
+    "published": false
+  },
+  "generation": 0,
+  "estimated_value": 49
+}

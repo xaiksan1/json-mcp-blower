@@ -1,0 +1,35 @@
+{
+  "id": "48a93fbd1c57",
+  "name": "Seo Optimizer (Professional)",
+  "category": "content_creation",
+  "template": "seo_optimizer",
+  "tier": "professional",
+  "created_at": "2025-12-17T19:47:45.333641",
+  "description": "Optimizes content for search engines",
+  "tools": [
+    "analyze_keywords",
+    "optimize_content",
+    "track_rankings"
+  ],
+  "pricing": {
+    "monthly": 59,
+    "annual": 708,
+    "annual_with_discount": 601
+  },
+  "features": {
+    "count": 3,
+    "list": [
+      "analyze_keywords",
+      "optimize_content",
+      "track_rankings"
+    ]
+  },
+  "marketplace": {
+    "gumroad": true,
+    "stripe": true,
+    "api_gateway": true,
+    "published": false
+  },
+  "generation": 1,
+  "estimated_value": 59
+}

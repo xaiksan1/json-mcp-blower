@@ -1,0 +1,35 @@
+{
+  "id": "15b1bc8fa80c",
+  "name": "Debugger Assistant (Basic)",
+  "category": "code_generation",
+  "template": "debugger_assistant",
+  "tier": "basic",
+  "created_at": "2025-12-17T19:47:45.334444",
+  "description": "Helps debug code and find issues",
+  "tools": [
+    "analyze_code",
+    "find_bugs",
+    "suggest_fixes"
+  ],
+  "pricing": {
+    "monthly": 79,
+    "annual": 948,
+    "annual_with_discount": 805
+  },
+  "features": {
+    "count": 3,
+    "list": [
+      "analyze_code",
+      "find_bugs",
+      "suggest_fixes"
+    ]
+  },
+  "marketplace": {
+    "gumroad": true,
+    "stripe": true,
+    "api_gateway": true,
+    "published": false
+  },
+  "generation": 1,
+  "estimated_value": 79
+}

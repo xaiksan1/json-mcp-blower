@@ -1,0 +1,35 @@
+{
+  "id": "6b77c04593f5",
+  "name": "Faq Responder (Basic)",
+  "category": "customer_support",
+  "template": "faq_responder",
+  "tier": "basic",
+  "created_at": "2025-12-17T19:47:45.329039",
+  "description": "Answers FAQs and common customer questions",
+  "tools": [
+    "search_kb",
+    "generate_response",
+    "escalate_if_needed"
+  ],
+  "pricing": {
+    "monthly": 39,
+    "annual": 468,
+    "annual_with_discount": 397
+  },
+  "features": {
+    "count": 3,
+    "list": [
+      "search_kb",
+      "generate_response",
+      "escalate_if_needed"
+    ]
+  },
+  "marketplace": {
+    "gumroad": true,
+    "stripe": true,
+    "api_gateway": true,
+    "published": false
+  },
+  "generation": 0,
+  "estimated_value": 39
+}

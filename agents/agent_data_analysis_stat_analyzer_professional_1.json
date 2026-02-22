@@ -1,0 +1,35 @@
+{
+  "id": "7656e3392ccc",
+  "name": "Stat Analyzer (Professional)",
+  "category": "data_analysis",
+  "template": "stat_analyzer",
+  "tier": "professional",
+  "created_at": "2025-12-17T19:47:45.331998",
+  "description": "Statistical analysis, trends, forecasting",
+  "tools": [
+    "calculate_stats",
+    "detect_trends",
+    "forecast"
+  ],
+  "pricing": {
+    "monthly": 49,
+    "annual": 588,
+    "annual_with_discount": 499
+  },
+  "features": {
+    "count": 3,
+    "list": [
+      "calculate_stats",
+      "detect_trends",
+      "forecast"
+    ]
+  },
+  "marketplace": {
+    "gumroad": true,
+    "stripe": true,
+    "api_gateway": true,
+    "published": false
+  },
+  "generation": 1,
+  "estimated_value": 49
+}

@@ -1,0 +1,15 @@
+{
+  "name": "meta_generator_mcp",
+  "type": "generator_mcp",
+  "created_at": "2026-02-16T06:13:51.704964",
+  "config": {
+    "name": "meta_generator",
+    "type": "generator",
+    "description": "Generator that creates generators",
+    "can_spawn_other_generators": true,
+    "self_replicating": true
+  },
+  "tools": {},
+  "generation": 6,
+  "hash": "3d497211"
+}

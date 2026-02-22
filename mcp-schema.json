@@ -1,0 +1,3232 @@
+{
+  "version": "1.0.0",
+  "description": "JSON-MCP-Blower: Universal Fractal MCP Schema",
+  "name": "MCP-Blower-Master",
+  "timestamp": "2025-12-16T14:23:00Z",
+  "metadata": {
+    "synced": true,
+    "distributed": true,
+    "fractal": true,
+    "exponential": true
+  },
+  "mcp_registry": {
+    "mcp_core_orchestrator": {
+      "enabled": true,
+      "type": "orchestrator",
+      "description": "Master orchestrator that manages all MCPs",
+      "version": "1.0.0",
+      "tools": {
+        "register_mcp": {
+          "description": "Register new MCP into the system",
+          "params": [
+            "name",
+            "type",
+            "schema",
+            "capabilities"
+          ]
+        },
+        "sync_all_mcps": {
+          "description": "Sync all MCPs with master JSON",
+          "params": []
+        },
+        "generate_mcp": {
+          "description": "Generate new MCP from template",
+          "params": [
+            "template",
+            "config"
+          ]
+        }
+      }
+    },
+    "mcp_factory": {
+      "enabled": true,
+      "type": "generator",
+      "description": "Factory that creates new MCPs dynamically",
+      "version": "1.0.0",
+      "tools": {
+        "create_from_json": {
+          "description": "Create MCP from JSON definition",
+          "params": [
+            "name",
+            "definition"
+          ]
+        },
+        "clone_mcp": {
+          "description": "Clone and modify existing MCP",
+          "params": [
+            "source_mcp",
+            "modifications"
+          ]
+        },
+        "batch_generate": {
+          "description": "Generate multiple MCPs at once",
+          "params": [
+            "count",
+            "template",
+            "variations"
+          ]
+        }
+      }
+    },
+    "mcp_bootstrap": {
+      "enabled": true,
+      "type": "bootstrap",
+      "description": "Bootstrap engine for exponential growth",
+      "version": "1.0.0",
+      "tools": {
+        "init_fractal_loop": {
+          "description": "Start fractal generation loop",
+          "params": [
+            "initial_mcps",
+            "growth_rate"
+          ]
+        },
+        "amplify_generation": {
+          "description": "Amplify MCP creation exponentially",
+          "params": [
+            "current_count",
+            "target_count"
+          ]
+        },
+        "self_replicate": {
+          "description": "MCPs that create more MCPs",
+          "params": [
+            "mcp_name",
+            "replication_factor"
+          ]
+        }
+      }
+    }
+  },
+  "mcp_templates": {
+    "generic_mcp": {
+      "name": "Template-Generic",
+      "type": "generic",
+      "description": "Generic MCP template",
+      "tools": {
+        "execute": "Execute main function",
+        "query": "Query data",
+        "modify": "Modify state"
+      }
+    },
+    "data_mcp": {
+      "name": "Template-Data",
+      "type": "data",
+      "description": "Data-focused MCP",
+      "tools": {
+        "read": "Read data",
+        "write": "Write data",
+        "transform": "Transform data"
+      }
+    },
+    "generator_mcp": {
+      "name": "Template-Generator",
+      "type": "generator",
+      "description": "Generator MCP (creates other MCPs)",
+      "tools": {
+        "generate": "Generate new entities",
+        "spawn": "Spawn new MCPs",
+        "configure": "Configure generation"
+      }
+    },
+    "creative_agent_template": {
+      "name": "Template-Creative-Agent",
+      "type": "creative",
+      "description": "A creative agent that uses Vertex AI tools.",
+      "tools": {
+        "generate_video_from_text": "Generates video from a text prompt using Veo.",
+        "generate_video_from_image": "Generates video from an image and text prompt using Veo.",
+        "generate_image_from_text": "Generates an image from a text prompt using Imagen.",
+        "edit_media": "Performs edits on media files."
+      },
+      "aker_config": {
+        "default_urgency": 5,
+        "default_context": "creative_generation"
+      }
+    },
+    "trained_agent_architect": {
+      "name": "Template-TrainedAgent-Architect",
+      "type": "trained_agent",
+      "specialization": "architect",
+      "description": "System design and meta-engineering specialist",
+      "model_info": {
+        "lora_rank": 32,
+        "estimated_accuracy": 0.875,
+        "trainable_parameters": 3500000
+      },
+      "tools": {
+        "execute_architect": "Execute architect specialized task",
+        "report_performance": "Report performance metrics for architect agent",
+        "sync_model": "Sync latest trained model for architect",
+        "adapt_parameters": "Adapt model parameters based on feedback"
+      },
+      "aker_config": {
+        "default_urgency": 6,
+        "default_context": "agent_specialization_architect",
+        "min_accuracy_threshold": 0.7875
+      }
+    },
+    "trained_agent_developer": {
+      "name": "Template-TrainedAgent-Developer",
+      "type": "trained_agent",
+      "specialization": "developer",
+      "description": "Code generation and implementation specialist",
+      "model_info": {
+        "lora_rank": 16,
+        "estimated_accuracy": 0.8125,
+        "trainable_parameters": 1750000
+      },
+      "tools": {
+        "execute_developer": "Execute developer specialized task",
+        "report_performance": "Report performance metrics for developer agent",
+        "sync_model": "Sync latest trained model for developer",
+        "adapt_parameters": "Adapt model parameters based on feedback"
+      },
+      "aker_config": {
+        "default_urgency": 6,
+        "default_context": "agent_specialization_developer",
+        "min_accuracy_threshold": 0.7312500000000001
+      }
+    },
+    "trained_agent_analyst": {
+      "name": "Template-TrainedAgent-Analyst",
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "description": "Problem analysis and pattern recognition specialist",
+      "model_info": {
+        "lora_rank": 16,
+        "estimated_accuracy": 0.8125,
+        "trainable_parameters": 1750000
+      },
+      "tools": {
+        "execute_analyst": "Execute analyst specialized task",
+        "report_performance": "Report performance metrics for analyst agent",
+        "sync_model": "Sync latest trained model for analyst",
+        "adapt_parameters": "Adapt model parameters based on feedback"
+      },
+      "aker_config": {
+        "default_urgency": 6,
+        "default_context": "agent_specialization_analyst",
+        "min_accuracy_threshold": 0.7312500000000001
+      }
+    },
+    "trained_agent_collaborator": {
+      "name": "Template-TrainedAgent-Collaborator",
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "description": "Coordination and collaboration specialist",
+      "model_info": {
+        "lora_rank": 8,
+        "estimated_accuracy": 0.78125,
+        "trainable_parameters": 875000
+      },
+      "tools": {
+        "execute_collaborator": "Execute collaborator specialized task",
+        "report_performance": "Report performance metrics for collaborator agent",
+        "sync_model": "Sync latest trained model for collaborator",
+        "adapt_parameters": "Adapt model parameters based on feedback"
+      },
+      "aker_config": {
+        "default_urgency": 6,
+        "default_context": "agent_specialization_collaborator",
+        "min_accuracy_threshold": 0.703125
+      }
+    }
+  },
+  "active_mcps": {
+    "creative_agent_1": {
+      "name": "Creative-Agent-001",
+      "enabled": true,
+      "type": "creative",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/creative_agent_1.json"
+    },
+    "claude_code_bridge": {
+      "name": "Claude-Code-Bridge",
+      "enabled": true,
+      "type": "bridge",
+      "hooks": [
+        "pre_render",
+        "post_render",
+        "on_error"
+      ],
+      "synced": true
+    },
+    "hot_rod_connector": {
+      "name": "Hot-Rod-Connector",
+      "enabled": true,
+      "type": "connector",
+      "methods": [
+        "analyze_code",
+        "optimize_structure",
+        "generate_insights"
+      ],
+      "synced": true
+    },
+    "gitmal_consumer": {
+      "name": "Gitmal-Consumer",
+      "enabled": true,
+      "type": "consumer",
+      "feeds": [
+        "methodologies",
+        "patterns",
+        "best_practices"
+      ],
+      "synced": true
+    },
+    "bootstrap_gen1_mcp0": {
+      "name": "bootstrap_gen1_mcp0",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen1_mcp0.json"
+    },
+    "bootstrap_gen1_mcp1": {
+      "name": "bootstrap_gen1_mcp1",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen1_mcp1.json"
+    },
+    "bootstrap_gen1_mcp2": {
+      "name": "bootstrap_gen1_mcp2",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen1_mcp2.json"
+    },
+    "bootstrap_gen2_mcp0": {
+      "name": "bootstrap_gen2_mcp0",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen2_mcp0.json"
+    },
+    "bootstrap_gen2_mcp1": {
+      "name": "bootstrap_gen2_mcp1",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen2_mcp1.json"
+    },
+    "bootstrap_gen2_mcp2": {
+      "name": "bootstrap_gen2_mcp2",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen2_mcp2.json"
+    },
+    "bootstrap_gen2_mcp3": {
+      "name": "bootstrap_gen2_mcp3",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen2_mcp3.json"
+    },
+    "bootstrap_gen2_mcp4": {
+      "name": "bootstrap_gen2_mcp4",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen2_mcp4.json"
+    },
+    "bootstrap_gen2_mcp5": {
+      "name": "bootstrap_gen2_mcp5",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen2_mcp5.json"
+    },
+    "bootstrap_gen3_mcp0": {
+      "name": "bootstrap_gen3_mcp0",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen3_mcp0.json"
+    },
+    "bootstrap_gen3_mcp1": {
+      "name": "bootstrap_gen3_mcp1",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen3_mcp1.json"
+    },
+    "bootstrap_gen3_mcp2": {
+      "name": "bootstrap_gen3_mcp2",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen3_mcp2.json"
+    },
+    "bootstrap_gen3_mcp3": {
+      "name": "bootstrap_gen3_mcp3",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen3_mcp3.json"
+    },
+    "bootstrap_gen3_mcp4": {
+      "name": "bootstrap_gen3_mcp4",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen3_mcp4.json"
+    },
+    "bootstrap_gen3_mcp5": {
+      "name": "bootstrap_gen3_mcp5",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen3_mcp5.json"
+    },
+    "bootstrap_gen3_mcp6": {
+      "name": "bootstrap_gen3_mcp6",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen3_mcp6.json"
+    },
+    "bootstrap_gen3_mcp7": {
+      "name": "bootstrap_gen3_mcp7",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen3_mcp7.json"
+    },
+    "bootstrap_gen3_mcp8": {
+      "name": "bootstrap_gen3_mcp8",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen3_mcp8.json"
+    },
+    "bootstrap_gen3_mcp9": {
+      "name": "bootstrap_gen3_mcp9",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen3_mcp9.json"
+    },
+    "bootstrap_gen3_mcp10": {
+      "name": "bootstrap_gen3_mcp10",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen3_mcp10.json"
+    },
+    "bootstrap_gen3_mcp11": {
+      "name": "bootstrap_gen3_mcp11",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen3_mcp11.json"
+    },
+    "bootstrap_gen4_mcp0": {
+      "name": "bootstrap_gen4_mcp0",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp0.json"
+    },
+    "bootstrap_gen4_mcp1": {
+      "name": "bootstrap_gen4_mcp1",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp1.json"
+    },
+    "bootstrap_gen4_mcp2": {
+      "name": "bootstrap_gen4_mcp2",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp2.json"
+    },
+    "bootstrap_gen4_mcp3": {
+      "name": "bootstrap_gen4_mcp3",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp3.json"
+    },
+    "bootstrap_gen4_mcp4": {
+      "name": "bootstrap_gen4_mcp4",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp4.json"
+    },
+    "bootstrap_gen4_mcp5": {
+      "name": "bootstrap_gen4_mcp5",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp5.json"
+    },
+    "bootstrap_gen4_mcp6": {
+      "name": "bootstrap_gen4_mcp6",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp6.json"
+    },
+    "bootstrap_gen4_mcp7": {
+      "name": "bootstrap_gen4_mcp7",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp7.json"
+    },
+    "bootstrap_gen4_mcp8": {
+      "name": "bootstrap_gen4_mcp8",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp8.json"
+    },
+    "bootstrap_gen4_mcp9": {
+      "name": "bootstrap_gen4_mcp9",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp9.json"
+    },
+    "bootstrap_gen4_mcp10": {
+      "name": "bootstrap_gen4_mcp10",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp10.json"
+    },
+    "bootstrap_gen4_mcp11": {
+      "name": "bootstrap_gen4_mcp11",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp11.json"
+    },
+    "bootstrap_gen4_mcp12": {
+      "name": "bootstrap_gen4_mcp12",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp12.json"
+    },
+    "bootstrap_gen4_mcp13": {
+      "name": "bootstrap_gen4_mcp13",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp13.json"
+    },
+    "bootstrap_gen4_mcp14": {
+      "name": "bootstrap_gen4_mcp14",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp14.json"
+    },
+    "bootstrap_gen4_mcp15": {
+      "name": "bootstrap_gen4_mcp15",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp15.json"
+    },
+    "bootstrap_gen4_mcp16": {
+      "name": "bootstrap_gen4_mcp16",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp16.json"
+    },
+    "bootstrap_gen4_mcp17": {
+      "name": "bootstrap_gen4_mcp17",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp17.json"
+    },
+    "bootstrap_gen4_mcp18": {
+      "name": "bootstrap_gen4_mcp18",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp18.json"
+    },
+    "bootstrap_gen4_mcp19": {
+      "name": "bootstrap_gen4_mcp19",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp19.json"
+    },
+    "bootstrap_gen4_mcp20": {
+      "name": "bootstrap_gen4_mcp20",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp20.json"
+    },
+    "bootstrap_gen4_mcp21": {
+      "name": "bootstrap_gen4_mcp21",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp21.json"
+    },
+    "bootstrap_gen4_mcp22": {
+      "name": "bootstrap_gen4_mcp22",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp22.json"
+    },
+    "bootstrap_gen4_mcp23": {
+      "name": "bootstrap_gen4_mcp23",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen4_mcp23.json"
+    },
+    "bootstrap_gen5_mcp0": {
+      "name": "bootstrap_gen5_mcp0",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp0.json"
+    },
+    "bootstrap_gen5_mcp1": {
+      "name": "bootstrap_gen5_mcp1",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp1.json"
+    },
+    "bootstrap_gen5_mcp2": {
+      "name": "bootstrap_gen5_mcp2",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp2.json"
+    },
+    "bootstrap_gen5_mcp3": {
+      "name": "bootstrap_gen5_mcp3",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp3.json"
+    },
+    "bootstrap_gen5_mcp4": {
+      "name": "bootstrap_gen5_mcp4",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp4.json"
+    },
+    "bootstrap_gen5_mcp5": {
+      "name": "bootstrap_gen5_mcp5",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp5.json"
+    },
+    "bootstrap_gen5_mcp6": {
+      "name": "bootstrap_gen5_mcp6",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp6.json"
+    },
+    "bootstrap_gen5_mcp7": {
+      "name": "bootstrap_gen5_mcp7",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp7.json"
+    },
+    "bootstrap_gen5_mcp8": {
+      "name": "bootstrap_gen5_mcp8",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp8.json"
+    },
+    "bootstrap_gen5_mcp9": {
+      "name": "bootstrap_gen5_mcp9",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp9.json"
+    },
+    "bootstrap_gen5_mcp10": {
+      "name": "bootstrap_gen5_mcp10",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp10.json"
+    },
+    "bootstrap_gen5_mcp11": {
+      "name": "bootstrap_gen5_mcp11",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp11.json"
+    },
+    "bootstrap_gen5_mcp12": {
+      "name": "bootstrap_gen5_mcp12",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp12.json"
+    },
+    "bootstrap_gen5_mcp13": {
+      "name": "bootstrap_gen5_mcp13",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp13.json"
+    },
+    "bootstrap_gen5_mcp14": {
+      "name": "bootstrap_gen5_mcp14",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp14.json"
+    },
+    "bootstrap_gen5_mcp15": {
+      "name": "bootstrap_gen5_mcp15",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp15.json"
+    },
+    "bootstrap_gen5_mcp16": {
+      "name": "bootstrap_gen5_mcp16",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp16.json"
+    },
+    "bootstrap_gen5_mcp17": {
+      "name": "bootstrap_gen5_mcp17",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp17.json"
+    },
+    "bootstrap_gen5_mcp18": {
+      "name": "bootstrap_gen5_mcp18",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp18.json"
+    },
+    "bootstrap_gen5_mcp19": {
+      "name": "bootstrap_gen5_mcp19",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp19.json"
+    },
+    "bootstrap_gen5_mcp20": {
+      "name": "bootstrap_gen5_mcp20",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp20.json"
+    },
+    "bootstrap_gen5_mcp21": {
+      "name": "bootstrap_gen5_mcp21",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp21.json"
+    },
+    "bootstrap_gen5_mcp22": {
+      "name": "bootstrap_gen5_mcp22",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp22.json"
+    },
+    "bootstrap_gen5_mcp23": {
+      "name": "bootstrap_gen5_mcp23",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp23.json"
+    },
+    "bootstrap_gen5_mcp24": {
+      "name": "bootstrap_gen5_mcp24",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp24.json"
+    },
+    "bootstrap_gen5_mcp25": {
+      "name": "bootstrap_gen5_mcp25",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp25.json"
+    },
+    "bootstrap_gen5_mcp26": {
+      "name": "bootstrap_gen5_mcp26",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp26.json"
+    },
+    "bootstrap_gen5_mcp27": {
+      "name": "bootstrap_gen5_mcp27",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp27.json"
+    },
+    "bootstrap_gen5_mcp28": {
+      "name": "bootstrap_gen5_mcp28",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp28.json"
+    },
+    "bootstrap_gen5_mcp29": {
+      "name": "bootstrap_gen5_mcp29",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp29.json"
+    },
+    "bootstrap_gen5_mcp30": {
+      "name": "bootstrap_gen5_mcp30",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp30.json"
+    },
+    "bootstrap_gen5_mcp31": {
+      "name": "bootstrap_gen5_mcp31",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp31.json"
+    },
+    "bootstrap_gen5_mcp32": {
+      "name": "bootstrap_gen5_mcp32",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp32.json"
+    },
+    "bootstrap_gen5_mcp33": {
+      "name": "bootstrap_gen5_mcp33",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp33.json"
+    },
+    "bootstrap_gen5_mcp34": {
+      "name": "bootstrap_gen5_mcp34",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp34.json"
+    },
+    "bootstrap_gen5_mcp35": {
+      "name": "bootstrap_gen5_mcp35",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp35.json"
+    },
+    "bootstrap_gen5_mcp36": {
+      "name": "bootstrap_gen5_mcp36",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp36.json"
+    },
+    "bootstrap_gen5_mcp37": {
+      "name": "bootstrap_gen5_mcp37",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp37.json"
+    },
+    "bootstrap_gen5_mcp38": {
+      "name": "bootstrap_gen5_mcp38",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp38.json"
+    },
+    "bootstrap_gen5_mcp39": {
+      "name": "bootstrap_gen5_mcp39",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp39.json"
+    },
+    "bootstrap_gen5_mcp40": {
+      "name": "bootstrap_gen5_mcp40",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp40.json"
+    },
+    "bootstrap_gen5_mcp41": {
+      "name": "bootstrap_gen5_mcp41",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp41.json"
+    },
+    "bootstrap_gen5_mcp42": {
+      "name": "bootstrap_gen5_mcp42",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp42.json"
+    },
+    "bootstrap_gen5_mcp43": {
+      "name": "bootstrap_gen5_mcp43",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp43.json"
+    },
+    "bootstrap_gen5_mcp44": {
+      "name": "bootstrap_gen5_mcp44",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp44.json"
+    },
+    "bootstrap_gen5_mcp45": {
+      "name": "bootstrap_gen5_mcp45",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp45.json"
+    },
+    "bootstrap_gen5_mcp46": {
+      "name": "bootstrap_gen5_mcp46",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp46.json"
+    },
+    "bootstrap_gen5_mcp47": {
+      "name": "bootstrap_gen5_mcp47",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen5_mcp47.json"
+    },
+    "bootstrap_gen6_mcp0": {
+      "name": "bootstrap_gen6_mcp0",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp0.json"
+    },
+    "bootstrap_gen6_mcp1": {
+      "name": "bootstrap_gen6_mcp1",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp1.json"
+    },
+    "bootstrap_gen6_mcp2": {
+      "name": "bootstrap_gen6_mcp2",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp2.json"
+    },
+    "bootstrap_gen6_mcp3": {
+      "name": "bootstrap_gen6_mcp3",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp3.json"
+    },
+    "bootstrap_gen6_mcp4": {
+      "name": "bootstrap_gen6_mcp4",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp4.json"
+    },
+    "bootstrap_gen6_mcp5": {
+      "name": "bootstrap_gen6_mcp5",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp5.json"
+    },
+    "bootstrap_gen6_mcp6": {
+      "name": "bootstrap_gen6_mcp6",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp6.json"
+    },
+    "bootstrap_gen6_mcp7": {
+      "name": "bootstrap_gen6_mcp7",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp7.json"
+    },
+    "bootstrap_gen6_mcp8": {
+      "name": "bootstrap_gen6_mcp8",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp8.json"
+    },
+    "bootstrap_gen6_mcp9": {
+      "name": "bootstrap_gen6_mcp9",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp9.json"
+    },
+    "bootstrap_gen6_mcp10": {
+      "name": "bootstrap_gen6_mcp10",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp10.json"
+    },
+    "bootstrap_gen6_mcp11": {
+      "name": "bootstrap_gen6_mcp11",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp11.json"
+    },
+    "bootstrap_gen6_mcp12": {
+      "name": "bootstrap_gen6_mcp12",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp12.json"
+    },
+    "bootstrap_gen6_mcp13": {
+      "name": "bootstrap_gen6_mcp13",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp13.json"
+    },
+    "bootstrap_gen6_mcp14": {
+      "name": "bootstrap_gen6_mcp14",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp14.json"
+    },
+    "bootstrap_gen6_mcp15": {
+      "name": "bootstrap_gen6_mcp15",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp15.json"
+    },
+    "bootstrap_gen6_mcp16": {
+      "name": "bootstrap_gen6_mcp16",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp16.json"
+    },
+    "bootstrap_gen6_mcp17": {
+      "name": "bootstrap_gen6_mcp17",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp17.json"
+    },
+    "bootstrap_gen6_mcp18": {
+      "name": "bootstrap_gen6_mcp18",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp18.json"
+    },
+    "bootstrap_gen6_mcp19": {
+      "name": "bootstrap_gen6_mcp19",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp19.json"
+    },
+    "bootstrap_gen6_mcp20": {
+      "name": "bootstrap_gen6_mcp20",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp20.json"
+    },
+    "bootstrap_gen6_mcp21": {
+      "name": "bootstrap_gen6_mcp21",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp21.json"
+    },
+    "bootstrap_gen6_mcp22": {
+      "name": "bootstrap_gen6_mcp22",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp22.json"
+    },
+    "bootstrap_gen6_mcp23": {
+      "name": "bootstrap_gen6_mcp23",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp23.json"
+    },
+    "bootstrap_gen6_mcp24": {
+      "name": "bootstrap_gen6_mcp24",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp24.json"
+    },
+    "bootstrap_gen6_mcp25": {
+      "name": "bootstrap_gen6_mcp25",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp25.json"
+    },
+    "bootstrap_gen6_mcp26": {
+      "name": "bootstrap_gen6_mcp26",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp26.json"
+    },
+    "bootstrap_gen6_mcp27": {
+      "name": "bootstrap_gen6_mcp27",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp27.json"
+    },
+    "bootstrap_gen6_mcp28": {
+      "name": "bootstrap_gen6_mcp28",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp28.json"
+    },
+    "bootstrap_gen6_mcp29": {
+      "name": "bootstrap_gen6_mcp29",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp29.json"
+    },
+    "bootstrap_gen6_mcp30": {
+      "name": "bootstrap_gen6_mcp30",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp30.json"
+    },
+    "bootstrap_gen6_mcp31": {
+      "name": "bootstrap_gen6_mcp31",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp31.json"
+    },
+    "bootstrap_gen6_mcp32": {
+      "name": "bootstrap_gen6_mcp32",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp32.json"
+    },
+    "bootstrap_gen6_mcp33": {
+      "name": "bootstrap_gen6_mcp33",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp33.json"
+    },
+    "bootstrap_gen6_mcp34": {
+      "name": "bootstrap_gen6_mcp34",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp34.json"
+    },
+    "bootstrap_gen6_mcp35": {
+      "name": "bootstrap_gen6_mcp35",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp35.json"
+    },
+    "bootstrap_gen6_mcp36": {
+      "name": "bootstrap_gen6_mcp36",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp36.json"
+    },
+    "bootstrap_gen6_mcp37": {
+      "name": "bootstrap_gen6_mcp37",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp37.json"
+    },
+    "bootstrap_gen6_mcp38": {
+      "name": "bootstrap_gen6_mcp38",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp38.json"
+    },
+    "bootstrap_gen6_mcp39": {
+      "name": "bootstrap_gen6_mcp39",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp39.json"
+    },
+    "bootstrap_gen6_mcp40": {
+      "name": "bootstrap_gen6_mcp40",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp40.json"
+    },
+    "bootstrap_gen6_mcp41": {
+      "name": "bootstrap_gen6_mcp41",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp41.json"
+    },
+    "bootstrap_gen6_mcp42": {
+      "name": "bootstrap_gen6_mcp42",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp42.json"
+    },
+    "bootstrap_gen6_mcp43": {
+      "name": "bootstrap_gen6_mcp43",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp43.json"
+    },
+    "bootstrap_gen6_mcp44": {
+      "name": "bootstrap_gen6_mcp44",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp44.json"
+    },
+    "bootstrap_gen6_mcp45": {
+      "name": "bootstrap_gen6_mcp45",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp45.json"
+    },
+    "bootstrap_gen6_mcp46": {
+      "name": "bootstrap_gen6_mcp46",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp46.json"
+    },
+    "bootstrap_gen6_mcp47": {
+      "name": "bootstrap_gen6_mcp47",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp47.json"
+    },
+    "bootstrap_gen6_mcp48": {
+      "name": "bootstrap_gen6_mcp48",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp48.json"
+    },
+    "bootstrap_gen6_mcp49": {
+      "name": "bootstrap_gen6_mcp49",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp49.json"
+    },
+    "bootstrap_gen6_mcp50": {
+      "name": "bootstrap_gen6_mcp50",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp50.json"
+    },
+    "bootstrap_gen6_mcp51": {
+      "name": "bootstrap_gen6_mcp51",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp51.json"
+    },
+    "bootstrap_gen6_mcp52": {
+      "name": "bootstrap_gen6_mcp52",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp52.json"
+    },
+    "bootstrap_gen6_mcp53": {
+      "name": "bootstrap_gen6_mcp53",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp53.json"
+    },
+    "bootstrap_gen6_mcp54": {
+      "name": "bootstrap_gen6_mcp54",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp54.json"
+    },
+    "bootstrap_gen6_mcp55": {
+      "name": "bootstrap_gen6_mcp55",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp55.json"
+    },
+    "bootstrap_gen6_mcp56": {
+      "name": "bootstrap_gen6_mcp56",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp56.json"
+    },
+    "bootstrap_gen6_mcp57": {
+      "name": "bootstrap_gen6_mcp57",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp57.json"
+    },
+    "bootstrap_gen6_mcp58": {
+      "name": "bootstrap_gen6_mcp58",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp58.json"
+    },
+    "bootstrap_gen6_mcp59": {
+      "name": "bootstrap_gen6_mcp59",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp59.json"
+    },
+    "bootstrap_gen6_mcp60": {
+      "name": "bootstrap_gen6_mcp60",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp60.json"
+    },
+    "bootstrap_gen6_mcp61": {
+      "name": "bootstrap_gen6_mcp61",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp61.json"
+    },
+    "bootstrap_gen6_mcp62": {
+      "name": "bootstrap_gen6_mcp62",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp62.json"
+    },
+    "bootstrap_gen6_mcp63": {
+      "name": "bootstrap_gen6_mcp63",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp63.json"
+    },
+    "bootstrap_gen6_mcp64": {
+      "name": "bootstrap_gen6_mcp64",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp64.json"
+    },
+    "bootstrap_gen6_mcp65": {
+      "name": "bootstrap_gen6_mcp65",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp65.json"
+    },
+    "bootstrap_gen6_mcp66": {
+      "name": "bootstrap_gen6_mcp66",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp66.json"
+    },
+    "bootstrap_gen6_mcp67": {
+      "name": "bootstrap_gen6_mcp67",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp67.json"
+    },
+    "bootstrap_gen6_mcp68": {
+      "name": "bootstrap_gen6_mcp68",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp68.json"
+    },
+    "bootstrap_gen6_mcp69": {
+      "name": "bootstrap_gen6_mcp69",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp69.json"
+    },
+    "bootstrap_gen6_mcp70": {
+      "name": "bootstrap_gen6_mcp70",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp70.json"
+    },
+    "bootstrap_gen6_mcp71": {
+      "name": "bootstrap_gen6_mcp71",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp71.json"
+    },
+    "bootstrap_gen6_mcp72": {
+      "name": "bootstrap_gen6_mcp72",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp72.json"
+    },
+    "bootstrap_gen6_mcp73": {
+      "name": "bootstrap_gen6_mcp73",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp73.json"
+    },
+    "bootstrap_gen6_mcp74": {
+      "name": "bootstrap_gen6_mcp74",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp74.json"
+    },
+    "bootstrap_gen6_mcp75": {
+      "name": "bootstrap_gen6_mcp75",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp75.json"
+    },
+    "bootstrap_gen6_mcp76": {
+      "name": "bootstrap_gen6_mcp76",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp76.json"
+    },
+    "bootstrap_gen6_mcp77": {
+      "name": "bootstrap_gen6_mcp77",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp77.json"
+    },
+    "bootstrap_gen6_mcp78": {
+      "name": "bootstrap_gen6_mcp78",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp78.json"
+    },
+    "bootstrap_gen6_mcp79": {
+      "name": "bootstrap_gen6_mcp79",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp79.json"
+    },
+    "bootstrap_gen6_mcp80": {
+      "name": "bootstrap_gen6_mcp80",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp80.json"
+    },
+    "bootstrap_gen6_mcp81": {
+      "name": "bootstrap_gen6_mcp81",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp81.json"
+    },
+    "bootstrap_gen6_mcp82": {
+      "name": "bootstrap_gen6_mcp82",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp82.json"
+    },
+    "bootstrap_gen6_mcp83": {
+      "name": "bootstrap_gen6_mcp83",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp83.json"
+    },
+    "bootstrap_gen6_mcp84": {
+      "name": "bootstrap_gen6_mcp84",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp84.json"
+    },
+    "bootstrap_gen6_mcp85": {
+      "name": "bootstrap_gen6_mcp85",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp85.json"
+    },
+    "bootstrap_gen6_mcp86": {
+      "name": "bootstrap_gen6_mcp86",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp86.json"
+    },
+    "bootstrap_gen6_mcp87": {
+      "name": "bootstrap_gen6_mcp87",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp87.json"
+    },
+    "bootstrap_gen6_mcp88": {
+      "name": "bootstrap_gen6_mcp88",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp88.json"
+    },
+    "bootstrap_gen6_mcp89": {
+      "name": "bootstrap_gen6_mcp89",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp89.json"
+    },
+    "bootstrap_gen6_mcp90": {
+      "name": "bootstrap_gen6_mcp90",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp90.json"
+    },
+    "bootstrap_gen6_mcp91": {
+      "name": "bootstrap_gen6_mcp91",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp91.json"
+    },
+    "bootstrap_gen6_mcp92": {
+      "name": "bootstrap_gen6_mcp92",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp92.json"
+    },
+    "bootstrap_gen6_mcp93": {
+      "name": "bootstrap_gen6_mcp93",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp93.json"
+    },
+    "bootstrap_gen6_mcp94": {
+      "name": "bootstrap_gen6_mcp94",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp94.json"
+    },
+    "bootstrap_gen6_mcp95": {
+      "name": "bootstrap_gen6_mcp95",
+      "enabled": true,
+      "type": "generator_mcp",
+      "synced": true,
+      "file": "/home/ichigo/alexandria/ADAM/json-mcp-blower/mcps/bootstrap_gen6_mcp95.json"
+    },
+    "agent_architect_0001": {
+      "name": "agent_architect_0001",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 0,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0001.json",
+      "created_at": "2025-12-24T04:06:02.252345"
+    },
+    "agent_architect_0002": {
+      "name": "agent_architect_0002",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 1,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0002.json",
+      "created_at": "2025-12-24T04:06:02.252368"
+    },
+    "agent_developer_0003": {
+      "name": "agent_developer_0003",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 1,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0003.json",
+      "created_at": "2025-12-24T04:06:02.252381"
+    },
+    "agent_developer_0004": {
+      "name": "agent_developer_0004",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 1,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0004.json",
+      "created_at": "2025-12-24T04:06:02.252392"
+    },
+    "agent_architect_0005": {
+      "name": "agent_architect_0005",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 2,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0005.json",
+      "created_at": "2025-12-24T04:06:02.252405"
+    },
+    "agent_developer_0006": {
+      "name": "agent_developer_0006",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 2,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0006.json",
+      "created_at": "2025-12-24T04:06:02.252417"
+    },
+    "agent_analyst_0007": {
+      "name": "agent_analyst_0007",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 2,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0007.json",
+      "created_at": "2025-12-24T04:06:02.252427"
+    },
+    "agent_analyst_0008": {
+      "name": "agent_analyst_0008",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 2,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0008.json",
+      "created_at": "2025-12-24T04:06:02.252437"
+    },
+    "agent_architect_0009": {
+      "name": "agent_architect_0009",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 3,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0009.json",
+      "created_at": "2025-12-24T04:06:02.252466"
+    },
+    "agent_architect_0010": {
+      "name": "agent_architect_0010",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 3,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0010.json",
+      "created_at": "2025-12-24T04:06:02.252482"
+    },
+    "agent_developer_0011": {
+      "name": "agent_developer_0011",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 3,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0011.json",
+      "created_at": "2025-12-24T04:06:02.252498"
+    },
+    "agent_analyst_0012": {
+      "name": "agent_analyst_0012",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 3,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0012.json",
+      "created_at": "2025-12-24T04:06:02.252509"
+    },
+    "agent_collaborator_0013": {
+      "name": "agent_collaborator_0013",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 3,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0013.json",
+      "created_at": "2025-12-24T04:06:02.252520"
+    },
+    "agent_collaborator_0014": {
+      "name": "agent_collaborator_0014",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 3,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0014.json",
+      "created_at": "2025-12-24T04:06:02.252535"
+    },
+    "agent_collaborator_0015": {
+      "name": "agent_collaborator_0015",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 3,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0015.json",
+      "created_at": "2025-12-24T04:06:02.252545"
+    },
+    "agent_collaborator_0016": {
+      "name": "agent_collaborator_0016",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 3,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0016.json",
+      "created_at": "2025-12-24T04:06:02.252554"
+    },
+    "agent_architect_0017": {
+      "name": "agent_architect_0017",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0017.json",
+      "created_at": "2025-12-24T04:06:02.252565"
+    },
+    "agent_architect_0018": {
+      "name": "agent_architect_0018",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0018.json",
+      "created_at": "2025-12-24T04:06:02.252581"
+    },
+    "agent_architect_0019": {
+      "name": "agent_architect_0019",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0019.json",
+      "created_at": "2025-12-24T04:06:02.252590"
+    },
+    "agent_architect_0020": {
+      "name": "agent_architect_0020",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0020.json",
+      "created_at": "2025-12-24T04:06:02.252599"
+    },
+    "agent_developer_0021": {
+      "name": "agent_developer_0021",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0021.json",
+      "created_at": "2025-12-24T04:06:02.252609"
+    },
+    "agent_developer_0022": {
+      "name": "agent_developer_0022",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0022.json",
+      "created_at": "2025-12-24T04:06:02.252624"
+    },
+    "agent_developer_0023": {
+      "name": "agent_developer_0023",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0023.json",
+      "created_at": "2025-12-24T04:06:02.252634"
+    },
+    "agent_analyst_0024": {
+      "name": "agent_analyst_0024",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0024.json",
+      "created_at": "2025-12-24T04:06:02.252644"
+    },
+    "agent_analyst_0025": {
+      "name": "agent_analyst_0025",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0025.json",
+      "created_at": "2025-12-24T04:06:02.252653"
+    },
+    "agent_analyst_0026": {
+      "name": "agent_analyst_0026",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0026.json",
+      "created_at": "2025-12-24T04:06:02.252662"
+    },
+    "agent_collaborator_0027": {
+      "name": "agent_collaborator_0027",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0027.json",
+      "created_at": "2025-12-24T04:06:02.252672"
+    },
+    "agent_collaborator_0028": {
+      "name": "agent_collaborator_0028",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0028.json",
+      "created_at": "2025-12-24T04:06:02.252681"
+    },
+    "agent_collaborator_0029": {
+      "name": "agent_collaborator_0029",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0029.json",
+      "created_at": "2025-12-24T04:06:02.252693"
+    },
+    "agent_collaborator_0030": {
+      "name": "agent_collaborator_0030",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0030.json",
+      "created_at": "2025-12-24T04:06:02.252803"
+    },
+    "agent_collaborator_0031": {
+      "name": "agent_collaborator_0031",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0031.json",
+      "created_at": "2025-12-24T04:06:02.252822"
+    },
+    "agent_collaborator_0032": {
+      "name": "agent_collaborator_0032",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 4,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0032.json",
+      "created_at": "2025-12-24T04:06:02.252836"
+    },
+    "agent_architect_0033": {
+      "name": "agent_architect_0033",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0033.json",
+      "created_at": "2025-12-24T04:06:02.252850"
+    },
+    "agent_architect_0034": {
+      "name": "agent_architect_0034",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0034.json",
+      "created_at": "2025-12-24T04:06:02.252860"
+    },
+    "agent_architect_0035": {
+      "name": "agent_architect_0035",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0035.json",
+      "created_at": "2025-12-24T04:06:02.252876"
+    },
+    "agent_architect_0036": {
+      "name": "agent_architect_0036",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0036.json",
+      "created_at": "2025-12-24T04:06:02.252886"
+    },
+    "agent_architect_0037": {
+      "name": "agent_architect_0037",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0037.json",
+      "created_at": "2025-12-24T04:06:02.252895"
+    },
+    "agent_architect_0038": {
+      "name": "agent_architect_0038",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0038.json",
+      "created_at": "2025-12-24T04:06:02.252910"
+    },
+    "agent_architect_0039": {
+      "name": "agent_architect_0039",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0039.json",
+      "created_at": "2025-12-24T04:06:02.252919"
+    },
+    "agent_architect_0040": {
+      "name": "agent_architect_0040",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0040.json",
+      "created_at": "2025-12-24T04:06:02.252928"
+    },
+    "agent_developer_0041": {
+      "name": "agent_developer_0041",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0041.json",
+      "created_at": "2025-12-24T04:06:02.252960"
+    },
+    "agent_developer_0042": {
+      "name": "agent_developer_0042",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0042.json",
+      "created_at": "2025-12-24T04:06:02.252971"
+    },
+    "agent_developer_0043": {
+      "name": "agent_developer_0043",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0043.json",
+      "created_at": "2025-12-24T04:06:02.252981"
+    },
+    "agent_developer_0044": {
+      "name": "agent_developer_0044",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0044.json",
+      "created_at": "2025-12-24T04:06:02.252990"
+    },
+    "agent_developer_0045": {
+      "name": "agent_developer_0045",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0045.json",
+      "created_at": "2025-12-24T04:06:02.252998"
+    },
+    "agent_developer_0046": {
+      "name": "agent_developer_0046",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0046.json",
+      "created_at": "2025-12-24T04:06:02.253012"
+    },
+    "agent_developer_0047": {
+      "name": "agent_developer_0047",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0047.json",
+      "created_at": "2025-12-24T04:06:02.253037"
+    },
+    "agent_analyst_0048": {
+      "name": "agent_analyst_0048",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0048.json",
+      "created_at": "2025-12-24T04:06:02.253048"
+    },
+    "agent_analyst_0049": {
+      "name": "agent_analyst_0049",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0049.json",
+      "created_at": "2025-12-24T04:06:02.253057"
+    },
+    "agent_analyst_0050": {
+      "name": "agent_analyst_0050",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0050.json",
+      "created_at": "2025-12-24T04:06:02.253066"
+    },
+    "agent_analyst_0051": {
+      "name": "agent_analyst_0051",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0051.json",
+      "created_at": "2025-12-24T04:06:02.253074"
+    },
+    "agent_analyst_0052": {
+      "name": "agent_analyst_0052",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0052.json",
+      "created_at": "2025-12-24T04:06:02.253083"
+    },
+    "agent_analyst_0053": {
+      "name": "agent_analyst_0053",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0053.json",
+      "created_at": "2025-12-24T04:06:02.253091"
+    },
+    "agent_analyst_0054": {
+      "name": "agent_analyst_0054",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0054.json",
+      "created_at": "2025-12-24T04:06:02.253101"
+    },
+    "agent_collaborator_0055": {
+      "name": "agent_collaborator_0055",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0055.json",
+      "created_at": "2025-12-24T04:06:02.253111"
+    },
+    "agent_collaborator_0056": {
+      "name": "agent_collaborator_0056",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0056.json",
+      "created_at": "2025-12-24T04:06:02.253119"
+    },
+    "agent_collaborator_0057": {
+      "name": "agent_collaborator_0057",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0057.json",
+      "created_at": "2025-12-24T04:06:02.253134"
+    },
+    "agent_collaborator_0058": {
+      "name": "agent_collaborator_0058",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0058.json",
+      "created_at": "2025-12-24T04:06:02.253144"
+    },
+    "agent_collaborator_0059": {
+      "name": "agent_collaborator_0059",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0059.json",
+      "created_at": "2025-12-24T04:06:02.253153"
+    },
+    "agent_collaborator_0060": {
+      "name": "agent_collaborator_0060",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0060.json",
+      "created_at": "2025-12-24T04:06:02.253167"
+    },
+    "agent_collaborator_0061": {
+      "name": "agent_collaborator_0061",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0061.json",
+      "created_at": "2025-12-24T04:06:02.253176"
+    },
+    "agent_collaborator_0062": {
+      "name": "agent_collaborator_0062",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0062.json",
+      "created_at": "2025-12-24T04:06:02.253191"
+    },
+    "agent_collaborator_0063": {
+      "name": "agent_collaborator_0063",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0063.json",
+      "created_at": "2025-12-24T04:06:02.253200"
+    },
+    "agent_collaborator_0064": {
+      "name": "agent_collaborator_0064",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 5,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0064.json",
+      "created_at": "2025-12-24T04:06:02.253209"
+    },
+    "agent_architect_0065": {
+      "name": "agent_architect_0065",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0065.json",
+      "created_at": "2025-12-24T04:06:02.253219"
+    },
+    "agent_architect_0066": {
+      "name": "agent_architect_0066",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0066.json",
+      "created_at": "2025-12-24T04:06:02.253229"
+    },
+    "agent_architect_0067": {
+      "name": "agent_architect_0067",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0067.json",
+      "created_at": "2025-12-24T04:06:02.253237"
+    },
+    "agent_architect_0068": {
+      "name": "agent_architect_0068",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0068.json",
+      "created_at": "2025-12-24T04:06:02.253246"
+    },
+    "agent_architect_0069": {
+      "name": "agent_architect_0069",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0069.json",
+      "created_at": "2025-12-24T04:06:02.253254"
+    },
+    "agent_architect_0070": {
+      "name": "agent_architect_0070",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0070.json",
+      "created_at": "2025-12-24T04:06:02.253262"
+    },
+    "agent_architect_0071": {
+      "name": "agent_architect_0071",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0071.json",
+      "created_at": "2025-12-24T04:06:02.253271"
+    },
+    "agent_architect_0072": {
+      "name": "agent_architect_0072",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0072.json",
+      "created_at": "2025-12-24T04:06:02.253280"
+    },
+    "agent_architect_0073": {
+      "name": "agent_architect_0073",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "architect",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_architect",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_architect_0073.json",
+      "created_at": "2025-12-24T04:06:02.253294"
+    },
+    "agent_developer_0074": {
+      "name": "agent_developer_0074",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0074.json",
+      "created_at": "2025-12-24T04:06:02.253304"
+    },
+    "agent_developer_0075": {
+      "name": "agent_developer_0075",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0075.json",
+      "created_at": "2025-12-24T04:06:02.253313"
+    },
+    "agent_developer_0076": {
+      "name": "agent_developer_0076",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0076.json",
+      "created_at": "2025-12-24T04:06:02.253321"
+    },
+    "agent_developer_0077": {
+      "name": "agent_developer_0077",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0077.json",
+      "created_at": "2025-12-24T04:06:02.253340"
+    },
+    "agent_developer_0078": {
+      "name": "agent_developer_0078",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0078.json",
+      "created_at": "2025-12-24T04:06:02.253356"
+    },
+    "agent_developer_0079": {
+      "name": "agent_developer_0079",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0079.json",
+      "created_at": "2025-12-24T04:06:02.253366"
+    },
+    "agent_developer_0080": {
+      "name": "agent_developer_0080",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0080.json",
+      "created_at": "2025-12-24T04:06:02.253374"
+    },
+    "agent_developer_0081": {
+      "name": "agent_developer_0081",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0081.json",
+      "created_at": "2025-12-24T04:06:02.253382"
+    },
+    "agent_developer_0082": {
+      "name": "agent_developer_0082",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "developer",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_developer",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_developer_0082.json",
+      "created_at": "2025-12-24T04:06:02.253391"
+    },
+    "agent_analyst_0083": {
+      "name": "agent_analyst_0083",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0083.json",
+      "created_at": "2025-12-24T04:06:02.253400"
+    },
+    "agent_analyst_0084": {
+      "name": "agent_analyst_0084",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0084.json",
+      "created_at": "2025-12-24T04:06:02.253409"
+    },
+    "agent_analyst_0085": {
+      "name": "agent_analyst_0085",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0085.json",
+      "created_at": "2025-12-24T04:06:02.253417"
+    },
+    "agent_analyst_0086": {
+      "name": "agent_analyst_0086",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0086.json",
+      "created_at": "2025-12-24T04:06:02.253433"
+    },
+    "agent_analyst_0087": {
+      "name": "agent_analyst_0087",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0087.json",
+      "created_at": "2025-12-24T04:06:02.253442"
+    },
+    "agent_analyst_0088": {
+      "name": "agent_analyst_0088",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0088.json",
+      "created_at": "2025-12-24T04:06:02.253450"
+    },
+    "agent_analyst_0089": {
+      "name": "agent_analyst_0089",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0089.json",
+      "created_at": "2025-12-24T04:06:02.253459"
+    },
+    "agent_analyst_0090": {
+      "name": "agent_analyst_0090",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0090.json",
+      "created_at": "2025-12-24T04:06:02.253467"
+    },
+    "agent_analyst_0091": {
+      "name": "agent_analyst_0091",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "analyst",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_analyst",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_analyst_0091.json",
+      "created_at": "2025-12-24T04:06:02.253475"
+    },
+    "agent_collaborator_0092": {
+      "name": "agent_collaborator_0092",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0092.json",
+      "created_at": "2025-12-24T04:06:02.253485"
+    },
+    "agent_collaborator_0093": {
+      "name": "agent_collaborator_0093",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0093.json",
+      "created_at": "2025-12-24T04:06:02.253500"
+    },
+    "agent_collaborator_0094": {
+      "name": "agent_collaborator_0094",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0094.json",
+      "created_at": "2025-12-24T04:06:02.253550"
+    },
+    "agent_collaborator_0095": {
+      "name": "agent_collaborator_0095",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0095.json",
+      "created_at": "2025-12-24T04:06:02.253562"
+    },
+    "agent_collaborator_0096": {
+      "name": "agent_collaborator_0096",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0096.json",
+      "created_at": "2025-12-24T04:06:02.253577"
+    },
+    "agent_collaborator_0097": {
+      "name": "agent_collaborator_0097",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0097.json",
+      "created_at": "2025-12-24T04:06:02.253586"
+    },
+    "agent_collaborator_0098": {
+      "name": "agent_collaborator_0098",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0098.json",
+      "created_at": "2025-12-24T04:06:02.253600"
+    },
+    "agent_collaborator_0099": {
+      "name": "agent_collaborator_0099",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0099.json",
+      "created_at": "2025-12-24T04:06:02.253610"
+    },
+    "agent_collaborator_0100": {
+      "name": "agent_collaborator_0100",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0100.json",
+      "created_at": "2025-12-24T04:06:02.253618"
+    },
+    "agent_collaborator_0101": {
+      "name": "agent_collaborator_0101",
+      "enabled": true,
+      "type": "trained_agent",
+      "specialization": "collaborator",
+      "generation": 6,
+      "model_info": {
+        "type": "lora_collaborator",
+        "deployment_status": "ready"
+      },
+      "synced": false,
+      "file": "/home/ichigo/alexandria/json-mcp-blower/mcps/agent_collaborator_0101.json",
+      "created_at": "2025-12-24T04:06:02.253627"
+    }
+  },
+  "fractal_config": {
+    "initial_generation": 3,
+    "growth_rate": 2.0,
+    "max_iterations": 10,
+    "exponential_formula": "generation_n = initial_generation * (growth_rate ^ n)",
+    "auto_bootstrap": true,
+    "self_replication": true,
+    "distributed_sync": true,
+    "real_time_propagation": true,
+    "second_me_integrated": true,
+    "model_aware_generation": true,
+    "model_distribution": {
+      "architect": 29,
+      "developer": 24,
+      "analyst": 24,
+      "collaborator": 23
+    },
+    "total_target_agents": 100,
+    "distribution_method": "accuracy_weighted",
+    "distribution_logic": "Agents distributed proportionally to model accuracy: Architect (87.5%) > Developer/Analyst (81.25%) > Collaborator (78.125%)"
+  },
+  "creative_swarm_config": {
+    "enabled": true,
+    "initial_generation": 2,
+    "growth_rate": 1.5,
+    "max_iterations": 5,
+    "agent_types": [
+      {
+        "template": "creative_agent_template",
+        "count_per_generation": 2,
+        "specialization": "video"
+      },
+      {
+        "template": "creative_agent_template",
+        "count_per_generation": 3,
+        "specialization": "image"
+      }
+    ]
+  },
+  "network_config": {
+    "sync_interval_ms": 1000,
+    "propagation_mode": "real_time",
+    "distributed_nodes": [
+      "localhost:8001",
+      "localhost:8002",
+      "localhost:8003"
+    ],
+    "fallback_nodes": []
+  },
+  "generation_log": {
+    "generation_0": {
+      "timestamp": "2025-12-16T14:23:00Z",
+      "count": 3,
+      "mcps_created": [
+        "mcp_core_orchestrator",
+        "mcp_factory",
+        "mcp_bootstrap"
+      ]
+    }
+  },
+  "second_me_training": {
+    "enabled": true,
+    "l2_models_path": "/home/ichigo/alexandria/ADAM/digital-twin-data/L2-models",
+    "model_bindings": {
+      "architect": {
+        "specialization": "architect",
+        "model_id": "lora_architect_1766113691.031747",
+        "lora_rank": 32,
+        "trainable_params": 3500000,
+        "estimated_accuracy": 0.875,
+        "training_time_hours": 2.5,
+        "deployment_location": "models/architect-lora",
+        "generation_target": 29
+      },
+      "developer": {
+        "specialization": "developer",
+        "model_id": "lora_developer_1766113691.031816",
+        "lora_rank": 16,
+        "trainable_params": 1750000,
+        "estimated_accuracy": 0.8125,
+        "training_time_hours": 2.0,
+        "deployment_location": "models/developer-lora",
+        "generation_target": 24
+      },
+      "analyst": {
+        "specialization": "analyst",
+        "model_id": "lora_analyst_1766113691.031876",
+        "lora_rank": 16,
+        "trainable_params": 1750000,
+        "estimated_accuracy": 0.8125,
+        "training_time_hours": 1.5,
+        "deployment_location": "models/analyst-lora",
+        "generation_target": 24
+      },
+      "collaborator": {
+        "specialization": "collaborator",
+        "model_id": "lora_collaborator_1766113691.031932",
+        "lora_rank": 8,
+        "trainable_params": 875000,
+        "estimated_accuracy": 0.78125,
+        "training_time_hours": 1.0,
+        "deployment_location": "models/collaborator-lora",
+        "generation_target": 23
+      }
+    },
+    "swarm_config": {
+      "total_target_agents": 100,
+      "fractal_growth_rate": 2.0,
+      "generation_strategy": "fractal",
+      "auto_model_sync": true,
+      "real_time_feedback": true
+    },
+    "created_at": "2025-12-18T22:24:33.881563"
+  },
+  "data_sources": {
+    "second_me_training": {
+      "enabled": true,
+      "type": "training_pipeline",
+      "name": "Second-Me L0/L1/L2 Training",
+      "version": "1.0.0",
+      "description": "Hierarchical training pipeline for digital twin specialization",
+      "layers": {
+        "L0": {
+          "name": "Raw Data Collector",
+          "path": "/home/ichigo/alexandria/ADAM/digital-twin-data/L0-raw-data",
+          "output_format": "JSON collection",
+          "data_points": 45,
+          "categories": [
+            "identity",
+            "autonomy",
+            "security",
+            "personality",
+            "learning",
+            "expertise"
+          ]
+        },
+        "L1": {
+          "name": "Memory Synthesizer",
+          "path": "/home/ichigo/alexandria/ADAM/digital-twin-data/L1-memory",
+          "output_format": "JSON synthesis",
+          "memories_created": 41,
+          "clusters": 4,
+          "knowledge_graph_nodes": 41,
+          "total_relationships": 520
+        },
+        "L2": {
+          "name": "Model Trainer",
+          "path": "/home/ichigo/alexandria/ADAM/digital-twin-data/L2-models",
+          "output_format": "JSON configurations",
+          "models": 4,
+          "specializations": [
+            "architect",
+            "developer",
+            "analyst",
+            "collaborator"
+          ],
+          "total_trainable_params": 7875000,
+          "total_training_time_hours": 7.0
+        }
+      },
+      "integration_points": [
+        "mcp_core_orchestrator",
+        "mcp_factory",
+        "mcp_bootstrap"
+      ],
+      "created_at": "2025-12-26T11:22:18.749293"
+    }
+  },
+  "feedback_system": {
+    "enabled": true,
+    "type": "real_time",
+    "monitoring_interval_seconds": 10,
+    "adaptation_enabled": true,
+    "performance_tracking": {
+      "metrics": [
+        "accuracy",
+        "latency",
+        "memory_usage",
+        "throughput"
+      ],
+      "sampling_rate": "continuous",
+      "aggregation_window_seconds": 60
+    },
+    "adaptation_rules": {
+      "accuracy_drop": {
+        "threshold": -0.05,
+        "action": "trigger_retraining",
+        "escalation": "alert_admin"
+      },
+      "latency_increase": {
+        "threshold_ms": 500,
+        "action": "adjust_batch_size",
+        "escalation": "reduce_load"
+      },
+      "memory_surge": {
+        "threshold_percent": 80,
+        "action": "enable_checkpointing",
+        "escalation": "queue_task"
+      }
+    },
+    "model_sync": {
+      "auto_sync_enabled": true,
+      "sync_interval_hours": 1,
+      "version_control": true,
+      "rollback_on_failure": true
+    },
+    "created_at": "2025-12-26T11:22:18.749446"
+  },
+  "deployment_config": {
+    "enabled": true,
+    "strategy": "fractal_with_model_injection",
+    "total_target_agents": 100,
+    "total_planned_agents": 101,
+    "generation_count": 7,
+    "created_at": "2025-12-24T04:06:02.254707"
+  },
+  "_timing_test": 1770637445907
+}

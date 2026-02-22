@@ -1,0 +1,12 @@
+{
+  "name": "bootstrap_gen6_mcp36",
+  "type": "generator_mcp",
+  "created_at": "2026-02-16T06:13:51.180925",
+  "config": {
+    "iteration": 6,
+    "index": 36
+  },
+  "tools": {},
+  "generation": 5,
+  "hash": "9ec37947"
+}

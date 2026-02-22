@@ -1,0 +1,35 @@
+{
+  "id": "6a1fda91582e",
+  "name": "Test Writer (Enterprise)",
+  "category": "code_generation",
+  "template": "test_writer",
+  "tier": "enterprise",
+  "created_at": "2025-12-17T19:47:45.334262",
+  "description": "Generates unit tests, integration tests, test suites",
+  "tools": [
+    "create_test",
+    "run_tests",
+    "coverage_report"
+  ],
+  "pricing": {
+    "monthly": 69,
+    "annual": 828,
+    "annual_with_discount": 703
+  },
+  "features": {
+    "count": 3,
+    "list": [
+      "create_test",
+      "run_tests",
+      "coverage_report"
+    ]
+  },
+  "marketplace": {
+    "gumroad": true,
+    "stripe": true,
+    "api_gateway": true,
+    "published": false
+  },
+  "generation": 1,
+  "estimated_value": 69
+}

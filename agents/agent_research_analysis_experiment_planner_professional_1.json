@@ -1,0 +1,35 @@
+{
+  "id": "e3373cd8bf12",
+  "name": "Experiment Planner (Professional)",
+  "category": "research_analysis",
+  "template": "experiment_planner",
+  "tier": "professional",
+  "created_at": "2025-12-17T19:47:45.335647",
+  "description": "Plans experiments and research methodologies",
+  "tools": [
+    "design_experiment",
+    "check_feasibility",
+    "generate_protocol"
+  ],
+  "pricing": {
+    "monthly": 119,
+    "annual": 1428,
+    "annual_with_discount": 1213
+  },
+  "features": {
+    "count": 3,
+    "list": [
+      "design_experiment",
+      "check_feasibility",
+      "generate_protocol"
+    ]
+  },
+  "marketplace": {
+    "gumroad": true,
+    "stripe": true,
+    "api_gateway": true,
+    "published": false
+  },
+  "generation": 1,
+  "estimated_value": 119
+}

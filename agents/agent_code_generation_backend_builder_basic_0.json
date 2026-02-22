@@ -1,0 +1,35 @@
+{
+  "id": "af71e0a2e1ec",
+  "name": "Backend Builder (Basic)",
+  "category": "code_generation",
+  "template": "backend_builder",
+  "tier": "basic",
+  "created_at": "2025-12-17T19:47:45.328569",
+  "description": "Generates backend APIs, databases, server code",
+  "tools": [
+    "create_api",
+    "generate_schema",
+    "write_tests"
+  ],
+  "pricing": {
+    "monthly": 99,
+    "annual": 1188,
+    "annual_with_discount": 1009
+  },
+  "features": {
+    "count": 3,
+    "list": [
+      "create_api",
+      "generate_schema",
+      "write_tests"
+    ]
+  },
+  "marketplace": {
+    "gumroad": true,
+    "stripe": true,
+    "api_gateway": true,
+    "published": false
+  },
+  "generation": 0,
+  "estimated_value": 99
+}

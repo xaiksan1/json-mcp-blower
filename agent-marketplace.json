@@ -1,0 +1,1006 @@
+{
+  "version": "1.0.0",
+  "name": "Agent-Marketplace-Schema",
+  "description": "Agent Marketplace - Dynamically generated and sold AI agents",
+  "timestamp": "2025-12-17T00:00:00Z",
+  "metadata": {
+    "synced": true,
+    "distributed": true,
+    "monetized": true,
+    "auto_publish": true
+  },
+  "marketplace_config": {
+    "currency": "USD",
+    "platforms": [
+      "gumroad",
+      "stripe",
+      "api_gateway"
+    ],
+    "revenue_split": {
+      "platform": 0.3,
+      "creator": 0.7
+    },
+    "auto_publish": true,
+    "sync_interval_ms": 2000
+  },
+  "agent_categories": {
+    "data_analysis": {
+      "id": "cat_data_001",
+      "name": "Data Analysis Agents",
+      "description": "Agents specialized in data processing and analysis",
+      "icon": "\ud83d\udcca",
+      "base_price_monthly": 99,
+      "variants_count": 25,
+      "target_markets": [
+        "startups",
+        "enterprises",
+        "academic",
+        "finance"
+      ],
+      "templates": [
+        {
+          "name": "chart_generator",
+          "description": "Generates charts, graphs, and visualizations from CSV/JSON",
+          "tools": [
+            "parse_data",
+            "generate_chart",
+            "export_image"
+          ],
+          "estimated_value": 29
+        },
+        {
+          "name": "stat_analyzer",
+          "description": "Statistical analysis, trends, forecasting",
+          "tools": [
+            "calculate_stats",
+            "detect_trends",
+            "forecast"
+          ],
+          "estimated_value": 49
+        },
+        {
+          "name": "report_writer",
+          "description": "Generates professional data reports",
+          "tools": [
+            "create_report",
+            "summarize_data",
+            "export_pdf"
+          ],
+          "estimated_value": 39
+        },
+        {
+          "name": "anomaly_detector",
+          "description": "Detects anomalies and outliers in datasets",
+          "tools": [
+            "analyze_outliers",
+            "alert_on_anomaly",
+            "create_report"
+          ],
+          "estimated_value": 59
+        },
+        {
+          "name": "data_cleaner",
+          "description": "Cleans and normalizes messy data",
+          "tools": [
+            "detect_issues",
+            "auto_clean",
+            "validate_output"
+          ],
+          "estimated_value": 39
+        }
+      ],
+      "fractal_config": {
+        "initial_generation": 5,
+        "growth_rate": 1.8,
+        "max_iterations": 5,
+        "exponential_formula": "variants = initial * (growth_rate ^ iteration)"
+      }
+    },
+    "content_creation": {
+      "id": "cat_content_001",
+      "name": "Content Creation Agents",
+      "description": "Agents for writing, design, and creative work",
+      "icon": "\u270d\ufe0f",
+      "base_price_monthly": 149,
+      "variants_count": 50,
+      "target_markets": [
+        "agencies",
+        "creators",
+        "brands",
+        "startups"
+      ],
+      "templates": [
+        {
+          "name": "copywriter",
+          "description": "Generates marketing copy, headlines, descriptions",
+          "tools": [
+            "write_copy",
+            "generate_variants",
+            "optimize_for_conversion"
+          ],
+          "estimated_value": 49
+        },
+        {
+          "name": "designer_brief",
+          "description": "Creates design briefs from product descriptions",
+          "tools": [
+            "analyze_product",
+            "create_brief",
+            "suggest_aesthetics"
+          ],
+          "estimated_value": 59
+        },
+        {
+          "name": "social_media",
+          "description": "Generates social media content calendar and posts",
+          "tools": [
+            "create_post",
+            "schedule_publication",
+            "analyze_engagement"
+          ],
+          "estimated_value": 39
+        },
+        {
+          "name": "email_marketer",
+          "description": "Creates email campaigns and sequences",
+          "tools": [
+            "write_email",
+            "create_sequence",
+            "track_metrics"
+          ],
+          "estimated_value": 49
+        },
+        {
+          "name": "seo_optimizer",
+          "description": "Optimizes content for search engines",
+          "tools": [
+            "analyze_keywords",
+            "optimize_content",
+            "track_rankings"
+          ],
+          "estimated_value": 59
+        }
+      ],
+      "fractal_config": {
+        "initial_generation": 5,
+        "growth_rate": 2.0,
+        "max_iterations": 6,
+        "exponential_formula": "variants = initial * (growth_rate ^ iteration)"
+      }
+    },
+    "code_generation": {
+      "id": "cat_code_001",
+      "name": "Code Generation Agents",
+      "description": "Agents for software development and debugging",
+      "icon": "\ud83d\udcbb",
+      "base_price_monthly": 199,
+      "variants_count": 30,
+      "target_markets": [
+        "developers",
+        "startups",
+        "enterprises",
+        "freelancers"
+      ],
+      "templates": [
+        {
+          "name": "backend_builder",
+          "description": "Generates backend APIs, databases, server code",
+          "tools": [
+            "create_api",
+            "generate_schema",
+            "write_tests"
+          ],
+          "estimated_value": 99
+        },
+        {
+          "name": "frontend_builder",
+          "description": "Generates frontend components and UIs",
+          "tools": [
+            "create_component",
+            "generate_styles",
+            "optimize_perf"
+          ],
+          "estimated_value": 89
+        },
+        {
+          "name": "test_writer",
+          "description": "Generates unit tests, integration tests, test suites",
+          "tools": [
+            "create_test",
+            "run_tests",
+            "coverage_report"
+          ],
+          "estimated_value": 69
+        },
+        {
+          "name": "debugger_assistant",
+          "description": "Helps debug code and find issues",
+          "tools": [
+            "analyze_code",
+            "find_bugs",
+            "suggest_fixes"
+          ],
+          "estimated_value": 79
+        },
+        {
+          "name": "doc_generator",
+          "description": "Generates API documentation and technical docs",
+          "tools": [
+            "parse_code",
+            "generate_docs",
+            "create_examples"
+          ],
+          "estimated_value": 59
+        }
+      ],
+      "fractal_config": {
+        "initial_generation": 3,
+        "growth_rate": 1.9,
+        "max_iterations": 5,
+        "exponential_formula": "variants = initial * (growth_rate ^ iteration)"
+      }
+    },
+    "customer_support": {
+      "id": "cat_support_001",
+      "name": "Customer Support Agents",
+      "description": "Agents for customer service and support",
+      "icon": "\ud83c\udfa7",
+      "base_price_monthly": 129,
+      "variants_count": 35,
+      "target_markets": [
+        "ecommerce",
+        "saas",
+        "startups",
+        "enterprises"
+      ],
+      "templates": [
+        {
+          "name": "faq_responder",
+          "description": "Answers FAQs and common customer questions",
+          "tools": [
+            "search_kb",
+            "generate_response",
+            "escalate_if_needed"
+          ],
+          "estimated_value": 39
+        },
+        {
+          "name": "ticket_triage",
+          "description": "Routes and prioritizes support tickets",
+          "tools": [
+            "analyze_ticket",
+            "assign_priority",
+            "route_to_agent"
+          ],
+          "estimated_value": 49
+        },
+        {
+          "name": "sentiment_analyzer",
+          "description": "Analyzes customer sentiment and satisfaction",
+          "tools": [
+            "analyze_message",
+            "detect_sentiment",
+            "flag_urgent"
+          ],
+          "estimated_value": 59
+        },
+        {
+          "name": "feedback_processor",
+          "description": "Processes and summarizes customer feedback",
+          "tools": [
+            "extract_insights",
+            "categorize_feedback",
+            "create_report"
+          ],
+          "estimated_value": 49
+        },
+        {
+          "name": "complaint_resolver",
+          "description": "Helps resolve customer complaints and issues",
+          "tools": [
+            "understand_issue",
+            "suggest_solution",
+            "track_resolution"
+          ],
+          "estimated_value": 69
+        }
+      ],
+      "fractal_config": {
+        "initial_generation": 5,
+        "growth_rate": 1.7,
+        "max_iterations": 6,
+        "exponential_formula": "variants = initial * (growth_rate ^ iteration)"
+      }
+    },
+    "research_analysis": {
+      "id": "cat_research_001",
+      "name": "Research Analysis Agents",
+      "description": "Agents for scientific research and analysis",
+      "icon": "\ud83d\udd2c",
+      "base_price_monthly": 249,
+      "variants_count": 20,
+      "target_markets": [
+        "academic",
+        "pharma",
+        "biotech",
+        "enterprises"
+      ],
+      "templates": [
+        {
+          "name": "literature_reviewer",
+          "description": "Summarizes and analyzes academic literature",
+          "tools": [
+            "search_papers",
+            "extract_key_findings",
+            "create_summary"
+          ],
+          "estimated_value": 99
+        },
+        {
+          "name": "experiment_planner",
+          "description": "Plans experiments and research methodologies",
+          "tools": [
+            "design_experiment",
+            "check_feasibility",
+            "generate_protocol"
+          ],
+          "estimated_value": 119
+        },
+        {
+          "name": "data_interpreter",
+          "description": "Interprets research data and findings",
+          "tools": [
+            "analyze_results",
+            "check_significance",
+            "suggest_next_steps"
+          ],
+          "estimated_value": 109
+        },
+        {
+          "name": "hypothesis_tester",
+          "description": "Tests hypotheses and validates theories",
+          "tools": [
+            "validate_hypothesis",
+            "run_analysis",
+            "document_results"
+          ],
+          "estimated_value": 99
+        }
+      ],
+      "fractal_config": {
+        "initial_generation": 4,
+        "growth_rate": 1.5,
+        "max_iterations": 4,
+        "exponential_formula": "variants = initial * (growth_rate ^ iteration)"
+      }
+    }
+  },
+  "variant_generation_strategy": {
+    "pricing_multipliers": {
+      "basic": 1.0,
+      "professional": 1.5,
+      "enterprise": 2.5,
+      "custom": 3.0
+    },
+    "feature_scaling": {
+      "basic": "Core features only",
+      "professional": "Core + advanced features",
+      "enterprise": "All features + priority support",
+      "custom": "Fully customized solution"
+    },
+    "market_segmentation": {
+      "individual": {
+        "price_modifier": 0.5,
+        "feature_reduction": 0.3,
+        "support_level": "community"
+      },
+      "startup": {
+        "price_modifier": 1.0,
+        "feature_reduction": 0,
+        "support_level": "email"
+      },
+      "enterprise": {
+        "price_modifier": 2.0,
+        "feature_addition": 0.5,
+        "support_level": "phone"
+      },
+      "academic": {
+        "price_modifier": 0.3,
+        "discount_reason": "educational",
+        "support_level": "community"
+      }
+    }
+  },
+  "pricing_rules": {
+    "base_pricing": {
+      "data_analysis": 99,
+      "content_creation": 149,
+      "code_generation": 199,
+      "customer_support": 129,
+      "research_analysis": 249
+    },
+    "discount_rules": {
+      "annual_commitment": 0.15,
+      "team_bundle_3_plus": 0.2,
+      "enterprise_custom": 0.25,
+      "academic_nonprofit": 0.5
+    },
+    "minimum_price": 29,
+    "maximum_price": 999,
+    "currency": "USD"
+  },
+  "active_agent_templates": {
+    "chart_generator_basic": {
+      "name": "Chart Generator",
+      "category": "data_analysis",
+      "base_template": "chart_generator",
+      "tier": "basic",
+      "price_monthly": 29,
+      "features": 5,
+      "enabled": true,
+      "marketplace": "gumroad"
+    },
+    "copywriter_pro": {
+      "name": "Pro Copywriter",
+      "category": "content_creation",
+      "base_template": "copywriter",
+      "tier": "professional",
+      "price_monthly": 99,
+      "features": 15,
+      "enabled": true,
+      "marketplace": "stripe"
+    },
+    "backend_builder_enterprise": {
+      "name": "Enterprise Backend Builder",
+      "category": "code_generation",
+      "base_template": "backend_builder",
+      "tier": "enterprise",
+      "price_monthly": 399,
+      "features": 25,
+      "enabled": true,
+      "marketplace": "api_gateway"
+    },
+    "faq_responder_startup": {
+      "name": "FAQ Responder for Startups",
+      "category": "customer_support",
+      "base_template": "faq_responder",
+      "tier": "startup",
+      "price_monthly": 49,
+      "features": 8,
+      "enabled": true,
+      "marketplace": "gumroad"
+    },
+    "literature_reviewer_academic": {
+      "name": "Literature Reviewer (Academic)",
+      "category": "research_analysis",
+      "base_template": "literature_reviewer",
+      "tier": "academic",
+      "price_monthly": 75,
+      "features": 12,
+      "enabled": true,
+      "marketplace": "gumroad"
+    },
+    "agent_data_analysis_chart_generator_basic_0": {
+      "name": "Chart Generator (Basic)",
+      "enabled": true,
+      "category": "data_analysis",
+      "tier": "basic",
+      "price_monthly": 29,
+      "features": 3,
+      "file": "agents/agent_data_analysis_chart_generator_basic_0.json",
+      "agent_id": "1cff53f7da00"
+    },
+    "agent_data_analysis_stat_analyzer_professional_0": {
+      "name": "Stat Analyzer (Professional)",
+      "enabled": true,
+      "category": "data_analysis",
+      "tier": "professional",
+      "price_monthly": 49,
+      "features": 3,
+      "file": "agents/agent_data_analysis_stat_analyzer_professional_0.json",
+      "agent_id": "e7446a009588"
+    },
+    "agent_data_analysis_report_writer_enterprise_0": {
+      "name": "Report Writer (Enterprise)",
+      "enabled": true,
+      "category": "data_analysis",
+      "tier": "enterprise",
+      "price_monthly": 39,
+      "features": 3,
+      "file": "agents/agent_data_analysis_report_writer_enterprise_0.json",
+      "agent_id": "9bc0ddfdceba"
+    },
+    "agent_data_analysis_anomaly_detector_basic_0": {
+      "name": "Anomaly Detector (Basic)",
+      "enabled": true,
+      "category": "data_analysis",
+      "tier": "basic",
+      "price_monthly": 59,
+      "features": 3,
+      "file": "agents/agent_data_analysis_anomaly_detector_basic_0.json",
+      "agent_id": "3c7234f28006"
+    },
+    "agent_data_analysis_data_cleaner_professional_0": {
+      "name": "Data Cleaner (Professional)",
+      "enabled": true,
+      "category": "data_analysis",
+      "tier": "professional",
+      "price_monthly": 39,
+      "features": 3,
+      "file": "agents/agent_data_analysis_data_cleaner_professional_0.json",
+      "agent_id": "64bfe3b0dd9e"
+    },
+    "agent_content_creation_copywriter_basic_0": {
+      "name": "Copywriter (Basic)",
+      "enabled": true,
+      "category": "content_creation",
+      "tier": "basic",
+      "price_monthly": 49,
+      "features": 3,
+      "file": "agents/agent_content_creation_copywriter_basic_0.json",
+      "agent_id": "c64fd7dbca55"
+    },
+    "agent_content_creation_designer_brief_professional_0": {
+      "name": "Designer Brief (Professional)",
+      "enabled": true,
+      "category": "content_creation",
+      "tier": "professional",
+      "price_monthly": 59,
+      "features": 3,
+      "file": "agents/agent_content_creation_designer_brief_professional_0.json",
+      "agent_id": "228da534299d"
+    },
+    "agent_content_creation_social_media_enterprise_0": {
+      "name": "Social Media (Enterprise)",
+      "enabled": true,
+      "category": "content_creation",
+      "tier": "enterprise",
+      "price_monthly": 39,
+      "features": 3,
+      "file": "agents/agent_content_creation_social_media_enterprise_0.json",
+      "agent_id": "6d1a041770ed"
+    },
+    "agent_content_creation_email_marketer_basic_0": {
+      "name": "Email Marketer (Basic)",
+      "enabled": true,
+      "category": "content_creation",
+      "tier": "basic",
+      "price_monthly": 49,
+      "features": 3,
+      "file": "agents/agent_content_creation_email_marketer_basic_0.json",
+      "agent_id": "e5cdd5d9cfd7"
+    },
+    "agent_content_creation_seo_optimizer_professional_0": {
+      "name": "Seo Optimizer (Professional)",
+      "enabled": true,
+      "category": "content_creation",
+      "tier": "professional",
+      "price_monthly": 59,
+      "features": 3,
+      "file": "agents/agent_content_creation_seo_optimizer_professional_0.json",
+      "agent_id": "416f8027ef1c"
+    },
+    "agent_code_generation_backend_builder_basic_0": {
+      "name": "Backend Builder (Basic)",
+      "enabled": true,
+      "category": "code_generation",
+      "tier": "basic",
+      "price_monthly": 99,
+      "features": 3,
+      "file": "agents/agent_code_generation_backend_builder_basic_0.json",
+      "agent_id": "af71e0a2e1ec"
+    },
+    "agent_code_generation_frontend_builder_professional_0": {
+      "name": "Frontend Builder (Professional)",
+      "enabled": true,
+      "category": "code_generation",
+      "tier": "professional",
+      "price_monthly": 89,
+      "features": 3,
+      "file": "agents/agent_code_generation_frontend_builder_professional_0.json",
+      "agent_id": "e34d4931f1f9"
+    },
+    "agent_code_generation_test_writer_enterprise_0": {
+      "name": "Test Writer (Enterprise)",
+      "enabled": true,
+      "category": "code_generation",
+      "tier": "enterprise",
+      "price_monthly": 69,
+      "features": 3,
+      "file": "agents/agent_code_generation_test_writer_enterprise_0.json",
+      "agent_id": "bbb349d6015e"
+    },
+    "agent_customer_support_faq_responder_basic_0": {
+      "name": "Faq Responder (Basic)",
+      "enabled": true,
+      "category": "customer_support",
+      "tier": "basic",
+      "price_monthly": 39,
+      "features": 3,
+      "file": "agents/agent_customer_support_faq_responder_basic_0.json",
+      "agent_id": "6b77c04593f5"
+    },
+    "agent_customer_support_ticket_triage_professional_0": {
+      "name": "Ticket Triage (Professional)",
+      "enabled": true,
+      "category": "customer_support",
+      "tier": "professional",
+      "price_monthly": 49,
+      "features": 3,
+      "file": "agents/agent_customer_support_ticket_triage_professional_0.json",
+      "agent_id": "9cf7d83971de"
+    },
+    "agent_customer_support_sentiment_analyzer_enterprise_0": {
+      "name": "Sentiment Analyzer (Enterprise)",
+      "enabled": true,
+      "category": "customer_support",
+      "tier": "enterprise",
+      "price_monthly": 59,
+      "features": 3,
+      "file": "agents/agent_customer_support_sentiment_analyzer_enterprise_0.json",
+      "agent_id": "82150ee59df5"
+    },
+    "agent_customer_support_feedback_processor_basic_0": {
+      "name": "Feedback Processor (Basic)",
+      "enabled": true,
+      "category": "customer_support",
+      "tier": "basic",
+      "price_monthly": 49,
+      "features": 3,
+      "file": "agents/agent_customer_support_feedback_processor_basic_0.json",
+      "agent_id": "8d4799af2054"
+    },
+    "agent_customer_support_complaint_resolver_professional_0": {
+      "name": "Complaint Resolver (Professional)",
+      "enabled": true,
+      "category": "customer_support",
+      "tier": "professional",
+      "price_monthly": 69,
+      "features": 3,
+      "file": "agents/agent_customer_support_complaint_resolver_professional_0.json",
+      "agent_id": "80e12991de55"
+    },
+    "agent_research_analysis_literature_reviewer_basic_0": {
+      "name": "Literature Reviewer (Basic)",
+      "enabled": true,
+      "category": "research_analysis",
+      "tier": "basic",
+      "price_monthly": 99,
+      "features": 3,
+      "file": "agents/agent_research_analysis_literature_reviewer_basic_0.json",
+      "agent_id": "188b272de29d"
+    },
+    "agent_research_analysis_experiment_planner_professional_0": {
+      "name": "Experiment Planner (Professional)",
+      "enabled": true,
+      "category": "research_analysis",
+      "tier": "professional",
+      "price_monthly": 119,
+      "features": 3,
+      "file": "agents/agent_research_analysis_experiment_planner_professional_0.json",
+      "agent_id": "479af35babb4"
+    },
+    "agent_research_analysis_data_interpreter_enterprise_0": {
+      "name": "Data Interpreter (Enterprise)",
+      "enabled": true,
+      "category": "research_analysis",
+      "tier": "enterprise",
+      "price_monthly": 109,
+      "features": 3,
+      "file": "agents/agent_research_analysis_data_interpreter_enterprise_0.json",
+      "agent_id": "6171fbdb2bfa"
+    },
+    "agent_research_analysis_hypothesis_tester_basic_0": {
+      "name": "Hypothesis Tester (Basic)",
+      "enabled": true,
+      "category": "research_analysis",
+      "tier": "basic",
+      "price_monthly": 99,
+      "features": 3,
+      "file": "agents/agent_research_analysis_hypothesis_tester_basic_0.json",
+      "agent_id": "5072ebbe6888"
+    },
+    "agent_data_analysis_chart_generator_basic_1": {
+      "name": "Chart Generator (Basic)",
+      "enabled": true,
+      "category": "data_analysis",
+      "tier": "basic",
+      "price_monthly": 29,
+      "features": 3,
+      "file": "agents/agent_data_analysis_chart_generator_basic_1.json",
+      "agent_id": "6a5c7499ea00"
+    },
+    "agent_data_analysis_stat_analyzer_professional_1": {
+      "name": "Stat Analyzer (Professional)",
+      "enabled": true,
+      "category": "data_analysis",
+      "tier": "professional",
+      "price_monthly": 49,
+      "features": 3,
+      "file": "agents/agent_data_analysis_stat_analyzer_professional_1.json",
+      "agent_id": "7656e3392ccc"
+    },
+    "agent_data_analysis_report_writer_enterprise_1": {
+      "name": "Report Writer (Enterprise)",
+      "enabled": true,
+      "category": "data_analysis",
+      "tier": "enterprise",
+      "price_monthly": 39,
+      "features": 3,
+      "file": "agents/agent_data_analysis_report_writer_enterprise_1.json",
+      "agent_id": "f19a7e2ad0a3"
+    },
+    "agent_data_analysis_anomaly_detector_basic_1": {
+      "name": "Anomaly Detector (Basic)",
+      "enabled": true,
+      "category": "data_analysis",
+      "tier": "basic",
+      "price_monthly": 59,
+      "features": 3,
+      "file": "agents/agent_data_analysis_anomaly_detector_basic_1.json",
+      "agent_id": "6f07e0cd07f7"
+    },
+    "agent_data_analysis_data_cleaner_professional_1": {
+      "name": "Data Cleaner (Professional)",
+      "enabled": true,
+      "category": "data_analysis",
+      "tier": "professional",
+      "price_monthly": 39,
+      "features": 3,
+      "file": "agents/agent_data_analysis_data_cleaner_professional_1.json",
+      "agent_id": "d9869e8c607b"
+    },
+    "agent_content_creation_copywriter_basic_1": {
+      "name": "Copywriter (Basic)",
+      "enabled": true,
+      "category": "content_creation",
+      "tier": "basic",
+      "price_monthly": 49,
+      "features": 3,
+      "file": "agents/agent_content_creation_copywriter_basic_1.json",
+      "agent_id": "5f51e2fc6e5a"
+    },
+    "agent_content_creation_designer_brief_professional_1": {
+      "name": "Designer Brief (Professional)",
+      "enabled": true,
+      "category": "content_creation",
+      "tier": "professional",
+      "price_monthly": 59,
+      "features": 3,
+      "file": "agents/agent_content_creation_designer_brief_professional_1.json",
+      "agent_id": "123e9a654905"
+    },
+    "agent_content_creation_social_media_enterprise_1": {
+      "name": "Social Media (Enterprise)",
+      "enabled": true,
+      "category": "content_creation",
+      "tier": "enterprise",
+      "price_monthly": 39,
+      "features": 3,
+      "file": "agents/agent_content_creation_social_media_enterprise_1.json",
+      "agent_id": "0849aba55beb"
+    },
+    "agent_content_creation_email_marketer_basic_1": {
+      "name": "Email Marketer (Basic)",
+      "enabled": true,
+      "category": "content_creation",
+      "tier": "basic",
+      "price_monthly": 49,
+      "features": 3,
+      "file": "agents/agent_content_creation_email_marketer_basic_1.json",
+      "agent_id": "a44b602f9df9"
+    },
+    "agent_content_creation_seo_optimizer_professional_1": {
+      "name": "Seo Optimizer (Professional)",
+      "enabled": true,
+      "category": "content_creation",
+      "tier": "professional",
+      "price_monthly": 59,
+      "features": 3,
+      "file": "agents/agent_content_creation_seo_optimizer_professional_1.json",
+      "agent_id": "48a93fbd1c57"
+    },
+    "agent_code_generation_backend_builder_basic_1": {
+      "name": "Backend Builder (Basic)",
+      "enabled": true,
+      "category": "code_generation",
+      "tier": "basic",
+      "price_monthly": 99,
+      "features": 3,
+      "file": "agents/agent_code_generation_backend_builder_basic_1.json",
+      "agent_id": "6d44d0354823"
+    },
+    "agent_code_generation_frontend_builder_professional_1": {
+      "name": "Frontend Builder (Professional)",
+      "enabled": true,
+      "category": "code_generation",
+      "tier": "professional",
+      "price_monthly": 89,
+      "features": 3,
+      "file": "agents/agent_code_generation_frontend_builder_professional_1.json",
+      "agent_id": "67b377756a9c"
+    },
+    "agent_code_generation_test_writer_enterprise_1": {
+      "name": "Test Writer (Enterprise)",
+      "enabled": true,
+      "category": "code_generation",
+      "tier": "enterprise",
+      "price_monthly": 69,
+      "features": 3,
+      "file": "agents/agent_code_generation_test_writer_enterprise_1.json",
+      "agent_id": "6a1fda91582e"
+    },
+    "agent_code_generation_debugger_assistant_basic_1": {
+      "name": "Debugger Assistant (Basic)",
+      "enabled": true,
+      "category": "code_generation",
+      "tier": "basic",
+      "price_monthly": 79,
+      "features": 3,
+      "file": "agents/agent_code_generation_debugger_assistant_basic_1.json",
+      "agent_id": "15b1bc8fa80c"
+    },
+    "agent_code_generation_doc_generator_professional_1": {
+      "name": "Doc Generator (Professional)",
+      "enabled": true,
+      "category": "code_generation",
+      "tier": "professional",
+      "price_monthly": 59,
+      "features": 3,
+      "file": "agents/agent_code_generation_doc_generator_professional_1.json",
+      "agent_id": "2a2f226da389"
+    },
+    "agent_customer_support_faq_responder_basic_1": {
+      "name": "Faq Responder (Basic)",
+      "enabled": true,
+      "category": "customer_support",
+      "tier": "basic",
+      "price_monthly": 39,
+      "features": 3,
+      "file": "agents/agent_customer_support_faq_responder_basic_1.json",
+      "agent_id": "67fc27bf0b4c"
+    },
+    "agent_customer_support_ticket_triage_professional_1": {
+      "name": "Ticket Triage (Professional)",
+      "enabled": true,
+      "category": "customer_support",
+      "tier": "professional",
+      "price_monthly": 49,
+      "features": 3,
+      "file": "agents/agent_customer_support_ticket_triage_professional_1.json",
+      "agent_id": "7e10da5cf26a"
+    },
+    "agent_customer_support_sentiment_analyzer_enterprise_1": {
+      "name": "Sentiment Analyzer (Enterprise)",
+      "enabled": true,
+      "category": "customer_support",
+      "tier": "enterprise",
+      "price_monthly": 59,
+      "features": 3,
+      "file": "agents/agent_customer_support_sentiment_analyzer_enterprise_1.json",
+      "agent_id": "f5395865ea32"
+    },
+    "agent_customer_support_feedback_processor_basic_1": {
+      "name": "Feedback Processor (Basic)",
+      "enabled": true,
+      "category": "customer_support",
+      "tier": "basic",
+      "price_monthly": 49,
+      "features": 3,
+      "file": "agents/agent_customer_support_feedback_processor_basic_1.json",
+      "agent_id": "1de1eef77f2a"
+    },
+    "agent_customer_support_complaint_resolver_professional_1": {
+      "name": "Complaint Resolver (Professional)",
+      "enabled": true,
+      "category": "customer_support",
+      "tier": "professional",
+      "price_monthly": 69,
+      "features": 3,
+      "file": "agents/agent_customer_support_complaint_resolver_professional_1.json",
+      "agent_id": "00d75a05b21a"
+    },
+    "agent_research_analysis_literature_reviewer_basic_1": {
+      "name": "Literature Reviewer (Basic)",
+      "enabled": true,
+      "category": "research_analysis",
+      "tier": "basic",
+      "price_monthly": 99,
+      "features": 3,
+      "file": "agents/agent_research_analysis_literature_reviewer_basic_1.json",
+      "agent_id": "1c2de67718d2"
+    },
+    "agent_research_analysis_experiment_planner_professional_1": {
+      "name": "Experiment Planner (Professional)",
+      "enabled": true,
+      "category": "research_analysis",
+      "tier": "professional",
+      "price_monthly": 119,
+      "features": 3,
+      "file": "agents/agent_research_analysis_experiment_planner_professional_1.json",
+      "agent_id": "e3373cd8bf12"
+    },
+    "agent_research_analysis_data_interpreter_enterprise_1": {
+      "name": "Data Interpreter (Enterprise)",
+      "enabled": true,
+      "category": "research_analysis",
+      "tier": "enterprise",
+      "price_monthly": 109,
+      "features": 3,
+      "file": "agents/agent_research_analysis_data_interpreter_enterprise_1.json",
+      "agent_id": "b7cc927b0ff5"
+    },
+    "agent_research_analysis_hypothesis_tester_basic_1": {
+      "name": "Hypothesis Tester (Basic)",
+      "enabled": true,
+      "category": "research_analysis",
+      "tier": "basic",
+      "price_monthly": 99,
+      "features": 3,
+      "file": "agents/agent_research_analysis_hypothesis_tester_basic_1.json",
+      "agent_id": "e352430d73f0"
+    }
+  },
+  "generation_log": {
+    "generation_0": {
+      "timestamp": "2025-12-17T00:00:00Z",
+      "agents_created": 5,
+      "total_monthly_revenue_potential": 652,
+      "total_annual_revenue_potential": 7824,
+      "agents": [
+        "chart_generator_basic",
+        "copywriter_pro",
+        "backend_builder_enterprise",
+        "faq_responder_startup",
+        "literature_reviewer_academic"
+      ]
+    }
+  },
+  "marketplace_integration": {
+    "gumroad": {
+      "enabled": true,
+      "api_key_env": "GUMROAD_API_KEY",
+      "auto_publish": true,
+      "product_naming_convention": "{agent_name}_{tier}"
+    },
+    "stripe": {
+      "enabled": true,
+      "api_key_env": "STRIPE_API_KEY",
+      "auto_create_products": true,
+      "auto_create_prices": true
+    },
+    "api_gateway": {
+      "enabled": true,
+      "base_url": "https://api.alexandria-ai.com",
+      "endpoint_template": "/v1/agents/{agent_id}",
+      "auth_required": true
+    }
+  },
+  "analytics": {
+    "track_views": true,
+    "track_conversions": true,
+    "track_churn": true,
+    "track_usage_metrics": true,
+    "reporting_interval_hours": 24
+  },
+  "fractal_config": {
+    "initial_generation": 5,
+    "growth_rate": 1.8,
+    "max_iterations": 8,
+    "exponential_formula": "agents = initial * (growth_rate ^ iteration)",
+    "auto_bootstrap": true,
+    "self_replication": false,
+    "distributed_sync": true,
+    "real_time_propagation": true
+  },
+  "network_config": {
+    "sync_interval_ms": 2000,
+    "propagation_mode": "real_time",
+    "distributed_nodes": [
+      "localhost:8001",
+      "localhost:8002",
+      "localhost:8003"
+    ],
+    "fallback_nodes": []
+  }
+}

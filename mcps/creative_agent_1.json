@@ -1,0 +1,40 @@
+{
+  "name": "Creative-Agent-001",
+  "type": "creative",
+  "created_at": "2025-12-18T12:00:00Z",
+  "config": {
+    "model": "gemini-2.5-flash",
+    "gcs_bucket": "alexandria-creative-output"
+  },
+  "tools": {
+    "generate_video_from_text": "Generates video from a text prompt using Veo.",
+    "generate_video_from_image": "Generates video from an image and text prompt using Veo.",
+    "generate_image_from_text": "Generates an image from a text prompt using Imagen.",
+    "edit_media": "Performs edits on media files."
+  },
+  "generation": 0,
+  "hash": "creative001",
+  "synced_at": "2025-12-25T17:56:22.998186",
+  "master_generation": 0,
+  "fractal_config": {
+    "initial_generation": 3,
+    "growth_rate": 2.0,
+    "max_iterations": 10,
+    "exponential_formula": "generation_n = initial_generation * (growth_rate ^ n)",
+    "auto_bootstrap": true,
+    "self_replication": true,
+    "distributed_sync": true,
+    "real_time_propagation": true,
+    "second_me_integrated": true,
+    "model_aware_generation": true,
+    "model_distribution": {
+      "architect": 29,
+      "developer": 24,
+      "analyst": 24,
+      "collaborator": 23
+    },
+    "total_target_agents": 100,
+    "distribution_method": "accuracy_weighted",
+    "distribution_logic": "Agents distributed proportionally to model accuracy: Architect (87.5%) > Developer/Analyst (81.25%) > Collaborator (78.125%)"
+  }
+}

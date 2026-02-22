@@ -1,0 +1,35 @@
+{
+  "id": "80e12991de55",
+  "name": "Complaint Resolver (Professional)",
+  "category": "customer_support",
+  "template": "complaint_resolver",
+  "tier": "professional",
+  "created_at": "2025-12-17T19:47:45.329647",
+  "description": "Helps resolve customer complaints and issues",
+  "tools": [
+    "understand_issue",
+    "suggest_solution",
+    "track_resolution"
+  ],
+  "pricing": {
+    "monthly": 69,
+    "annual": 828,
+    "annual_with_discount": 703
+  },
+  "features": {
+    "count": 3,
+    "list": [
+      "understand_issue",
+      "suggest_solution",
+      "track_resolution"
+    ]
+  },
+  "marketplace": {
+    "gumroad": true,
+    "stripe": true,
+    "api_gateway": true,
+    "published": false
+  },
+  "generation": 0,
+  "estimated_value": 69
+}

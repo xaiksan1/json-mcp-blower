@@ -1,0 +1,35 @@
+{
+  "id": "b7cc927b0ff5",
+  "name": "Data Interpreter (Enterprise)",
+  "category": "research_analysis",
+  "template": "data_interpreter",
+  "tier": "enterprise",
+  "created_at": "2025-12-17T19:47:45.335795",
+  "description": "Interprets research data and findings",
+  "tools": [
+    "analyze_results",
+    "check_significance",
+    "suggest_next_steps"
+  ],
+  "pricing": {
+    "monthly": 109,
+    "annual": 1308,
+    "annual_with_discount": 1111
+  },
+  "features": {
+    "count": 3,
+    "list": [
+      "analyze_results",
+      "check_significance",
+      "suggest_next_steps"
+    ]
+  },
+  "marketplace": {
+    "gumroad": true,
+    "stripe": true,
+    "api_gateway": true,
+    "published": false
+  },
+  "generation": 1,
+  "estimated_value": 109
+}

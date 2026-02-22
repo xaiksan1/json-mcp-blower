@@ -1,0 +1,35 @@
+{
+  "id": "1c2de67718d2",
+  "name": "Literature Reviewer (Basic)",
+  "category": "research_analysis",
+  "template": "literature_reviewer",
+  "tier": "basic",
+  "created_at": "2025-12-17T19:47:45.335507",
+  "description": "Summarizes and analyzes academic literature",
+  "tools": [
+    "search_papers",
+    "extract_key_findings",
+    "create_summary"
+  ],
+  "pricing": {
+    "monthly": 99,
+    "annual": 1188,
+    "annual_with_discount": 1009
+  },
+  "features": {
+    "count": 3,
+    "list": [
+      "search_papers",
+      "extract_key_findings",
+      "create_summary"
+    ]
+  },
+  "marketplace": {
+    "gumroad": true,
+    "stripe": true,
+    "api_gateway": true,
+    "published": false
+  },
+  "generation": 1,
+  "estimated_value": 99
+}

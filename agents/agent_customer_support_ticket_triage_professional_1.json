@@ -1,0 +1,35 @@
+{
+  "id": "7e10da5cf26a",
+  "name": "Ticket Triage (Professional)",
+  "category": "customer_support",
+  "template": "ticket_triage",
+  "tier": "professional",
+  "created_at": "2025-12-17T19:47:45.334922",
+  "description": "Routes and prioritizes support tickets",
+  "tools": [
+    "analyze_ticket",
+    "assign_priority",
+    "route_to_agent"
+  ],
+  "pricing": {
+    "monthly": 49,
+    "annual": 588,
+    "annual_with_discount": 499
+  },
+  "features": {
+    "count": 3,
+    "list": [
+      "analyze_ticket",
+      "assign_priority",
+      "route_to_agent"
+    ]
+  },
+  "marketplace": {
+    "gumroad": true,
+    "stripe": true,
+    "api_gateway": true,
+    "published": false
+  },
+  "generation": 1,
+  "estimated_value": 49
+}

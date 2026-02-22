@@ -1,0 +1,35 @@
+{
+  "id": "6d1a041770ed",
+  "name": "Social Media (Enterprise)",
+  "category": "content_creation",
+  "template": "social_media",
+  "tier": "enterprise",
+  "created_at": "2025-12-17T19:47:45.327770",
+  "description": "Generates social media content calendar and posts",
+  "tools": [
+    "create_post",
+    "schedule_publication",
+    "analyze_engagement"
+  ],
+  "pricing": {
+    "monthly": 39,
+    "annual": 468,
+    "annual_with_discount": 397
+  },
+  "features": {
+    "count": 3,
+    "list": [
+      "create_post",
+      "schedule_publication",
+      "analyze_engagement"
+    ]
+  },
+  "marketplace": {
+    "gumroad": true,
+    "stripe": true,
+    "api_gateway": true,
+    "published": false
+  },
+  "generation": 0,
+  "estimated_value": 39
+}

@@ -1,0 +1,35 @@
+{
+  "id": "d9869e8c607b",
+  "name": "Data Cleaner (Professional)",
+  "category": "data_analysis",
+  "template": "data_cleaner",
+  "tier": "professional",
+  "created_at": "2025-12-17T19:47:45.332671",
+  "description": "Cleans and normalizes messy data",
+  "tools": [
+    "detect_issues",
+    "auto_clean",
+    "validate_output"
+  ],
+  "pricing": {
+    "monthly": 39,
+    "annual": 468,
+    "annual_with_discount": 397
+  },
+  "features": {
+    "count": 3,
+    "list": [
+      "detect_issues",
+      "auto_clean",
+      "validate_output"
+    ]
+  },
+  "marketplace": {
+    "gumroad": true,
+    "stripe": true,
+    "api_gateway": true,
+    "published": false
+  },
+  "generation": 1,
+  "estimated_value": 39
+}

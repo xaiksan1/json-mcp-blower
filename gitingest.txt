@@ -1,0 +1,981 @@
+==============================================================================
+ STRAIGHT-PIPE OS V3.7 - REPOSITORY SOUVERAIN [TOP 1/1] 
+ MODULE : json-mcp-blower | FREQ : 3.41 MHz | ROLE : CLAUDE 
+ ARCHITECTURE : Knowledge-Augmented (KAL) & True Intelligence (TI) 
+==============================================================================
+
+--- DIRECTIVES CRITIQUES ---
+
+1. Tu es CLAUDE (HER.pdf). Ton code doit être immuable.
+2. Applique le KAL : Utilise la connaissance du domaine pour pénaliser le bruit.
+3. Vise la True Intelligence (TI) : Orchestration, pas Mimétisme.
+4. Zéro Latence (1/1). Protection absolue de Blue.
+
+--- STRUCTURE DU SYSTÈME ---
+
+.
+ -mcps
+ - -bootstrap_gen1_mcp0.json
+ - -bootstrap_gen1_mcp1.json
+ - -bootstrap_gen1_mcp2.json
+ - -bootstrap_gen2_mcp0.json
+ - -bootstrap_gen2_mcp1.json
+ - -bootstrap_gen2_mcp2.json
+ - -bootstrap_gen2_mcp3.json
+ - -bootstrap_gen2_mcp4.json
+ - -bootstrap_gen2_mcp5.json
+ - -bootstrap_gen3_mcp0.json
+ - -bootstrap_gen3_mcp1.json
+ - -bootstrap_gen3_mcp10.json
+ - -bootstrap_gen3_mcp11.json
+ - -bootstrap_gen3_mcp2.json
+ - -bootstrap_gen3_mcp3.json
+ - -bootstrap_gen3_mcp4.json
+ - -bootstrap_gen3_mcp5.json
+ - -bootstrap_gen3_mcp6.json
+ - -bootstrap_gen3_mcp7.json
+ - -bootstrap_gen3_mcp8.json
+ - -bootstrap_gen3_mcp9.json
+ - -bootstrap_gen4_mcp0.json
+ - -bootstrap_gen4_mcp1.json
+ - -bootstrap_gen4_mcp10.json
+ - -bootstrap_gen4_mcp11.json
+ - -bootstrap_gen4_mcp12.json
+ - -bootstrap_gen4_mcp13.json
+ - -bootstrap_gen4_mcp14.json
+ - -bootstrap_gen4_mcp15.json
+ - -bootstrap_gen4_mcp16.json
+ - -bootstrap_gen4_mcp17.json
+ - -bootstrap_gen4_mcp18.json
+ - -bootstrap_gen4_mcp19.json
+ - -bootstrap_gen4_mcp2.json
+ - -bootstrap_gen4_mcp20.json
+ - -bootstrap_gen4_mcp21.json
+ - -bootstrap_gen4_mcp22.json
+ - -bootstrap_gen4_mcp23.json
+ - -bootstrap_gen4_mcp3.json
+ - -bootstrap_gen4_mcp4.json
+ - -bootstrap_gen4_mcp5.json
+ - -bootstrap_gen4_mcp6.json
+ - -bootstrap_gen4_mcp7.json
+ - -bootstrap_gen4_mcp8.json
+ - -bootstrap_gen4_mcp9.json
+ - -bootstrap_gen5_mcp0.json
+ - -bootstrap_gen5_mcp1.json
+ - -bootstrap_gen5_mcp10.json
+ - -bootstrap_gen5_mcp11.json
+ - -bootstrap_gen5_mcp12.json
+ - -bootstrap_gen5_mcp13.json
+ - -bootstrap_gen5_mcp14.json
+ - -bootstrap_gen5_mcp15.json
+ - -bootstrap_gen5_mcp16.json
+ - -bootstrap_gen5_mcp17.json
+ - -bootstrap_gen5_mcp18.json
+ - -bootstrap_gen5_mcp19.json
+ - -bootstrap_gen5_mcp2.json
+ - -bootstrap_gen5_mcp20.json
+ - -bootstrap_gen5_mcp21.json
+ - -bootstrap_gen5_mcp22.json
+ - -bootstrap_gen5_mcp23.json
+ - -bootstrap_gen5_mcp24.json
+ - -bootstrap_gen5_mcp25.json
+ - -bootstrap_gen5_mcp26.json
+ - -bootstrap_gen5_mcp27.json
+ - -bootstrap_gen5_mcp28.json
+ - -bootstrap_gen5_mcp29.json
+ - -bootstrap_gen5_mcp3.json
+ - -bootstrap_gen5_mcp30.json
+ - -bootstrap_gen5_mcp31.json
+ - -bootstrap_gen5_mcp32.json
+ - -bootstrap_gen5_mcp33.json
+ - -bootstrap_gen5_mcp34.json
+ - -bootstrap_gen5_mcp35.json
+ - -bootstrap_gen5_mcp36.json
+ - -bootstrap_gen5_mcp37.json
+ - -bootstrap_gen5_mcp38.json
+ - -bootstrap_gen5_mcp39.json
+ - -bootstrap_gen5_mcp4.json
+ - -bootstrap_gen5_mcp40.json
+ - -bootstrap_gen5_mcp41.json
+ - -bootstrap_gen5_mcp42.json
+ - -bootstrap_gen5_mcp43.json
+ - -bootstrap_gen5_mcp44.json
+ - -bootstrap_gen5_mcp45.json
+ - -bootstrap_gen5_mcp46.json
+ - -bootstrap_gen5_mcp47.json
+ - -bootstrap_gen5_mcp5.json
+ - -bootstrap_gen5_mcp6.json
+ - -bootstrap_gen5_mcp7.json
+ - -bootstrap_gen5_mcp8.json
+ - -bootstrap_gen5_mcp9.json
+ - -bootstrap_gen6_mcp0.json
+ - -bootstrap_gen6_mcp1.json
+ - -bootstrap_gen6_mcp10.json
+ - -bootstrap_gen6_mcp11.json
+ - -bootstrap_gen6_mcp12.json
+ - -bootstrap_gen6_mcp13.json
+ - -bootstrap_gen6_mcp14.json
+ - -bootstrap_gen6_mcp15.json
+ - -bootstrap_gen6_mcp16.json
+ - -bootstrap_gen6_mcp17.json
+ - -bootstrap_gen6_mcp18.json
+ - -bootstrap_gen6_mcp19.json
+ - -bootstrap_gen6_mcp2.json
+ - -bootstrap_gen6_mcp20.json
+ - -bootstrap_gen6_mcp21.json
+ - -bootstrap_gen6_mcp22.json
+ - -bootstrap_gen6_mcp23.json
+ - -bootstrap_gen6_mcp24.json
+ - -bootstrap_gen6_mcp25.json
+ - -bootstrap_gen6_mcp26.json
+ - -bootstrap_gen6_mcp27.json
+ - -bootstrap_gen6_mcp28.json
+ - -bootstrap_gen6_mcp29.json
+ - -bootstrap_gen6_mcp3.json
+ - -bootstrap_gen6_mcp30.json
+ - -bootstrap_gen6_mcp31.json
+ - -bootstrap_gen6_mcp32.json
+ - -bootstrap_gen6_mcp33.json
+ - -bootstrap_gen6_mcp34.json
+ - -bootstrap_gen6_mcp35.json
+ - -bootstrap_gen6_mcp36.json
+ - -bootstrap_gen6_mcp37.json
+ - -bootstrap_gen6_mcp38.json
+ - -bootstrap_gen6_mcp39.json
+ - -bootstrap_gen6_mcp4.json
+ - -bootstrap_gen6_mcp40.json
+ - -bootstrap_gen6_mcp41.json
+ - -bootstrap_gen6_mcp42.json
+ - -bootstrap_gen6_mcp43.json
+ - -bootstrap_gen6_mcp44.json
+ - -bootstrap_gen6_mcp45.json
+ - -bootstrap_gen6_mcp46.json
+ - -bootstrap_gen6_mcp47.json
+ - -bootstrap_gen6_mcp48.json
+ - -bootstrap_gen6_mcp49.json
+ - -bootstrap_gen6_mcp5.json
+ - -bootstrap_gen6_mcp50.json
+ - -bootstrap_gen6_mcp51.json
+ - -bootstrap_gen6_mcp52.json
+ - -bootstrap_gen6_mcp53.json
+ - -bootstrap_gen6_mcp54.json
+ - -bootstrap_gen6_mcp55.json
+ - -bootstrap_gen6_mcp56.json
+ - -bootstrap_gen6_mcp57.json
+ - -bootstrap_gen6_mcp58.json
+ - -bootstrap_gen6_mcp59.json
+ - -bootstrap_gen6_mcp6.json
+ - -bootstrap_gen6_mcp60.json
+ - -bootstrap_gen6_mcp61.json
+ - -bootstrap_gen6_mcp62.json
+ - -bootstrap_gen6_mcp63.json
+ - -bootstrap_gen6_mcp64.json
+ - -bootstrap_gen6_mcp65.json
+ - -bootstrap_gen6_mcp66.json
+ - -bootstrap_gen6_mcp67.json
+ - -bootstrap_gen6_mcp68.json
+ - -bootstrap_gen6_mcp69.json
+ - -bootstrap_gen6_mcp7.json
+ - -bootstrap_gen6_mcp70.json
+ - -bootstrap_gen6_mcp71.json
+ - -bootstrap_gen6_mcp72.json
+ - -bootstrap_gen6_mcp73.json
+ - -bootstrap_gen6_mcp74.json
+ - -bootstrap_gen6_mcp75.json
+ - -bootstrap_gen6_mcp76.json
+ - -bootstrap_gen6_mcp77.json
+ - -bootstrap_gen6_mcp78.json
+ - -bootstrap_gen6_mcp79.json
+ - -bootstrap_gen6_mcp8.json
+ - -bootstrap_gen6_mcp80.json
+ - -bootstrap_gen6_mcp81.json
+ - -bootstrap_gen6_mcp82.json
+ - -bootstrap_gen6_mcp83.json
+ - -bootstrap_gen6_mcp84.json
+ - -bootstrap_gen6_mcp85.json
+ - -bootstrap_gen6_mcp86.json
+ - -bootstrap_gen6_mcp87.json
+ - -bootstrap_gen6_mcp88.json
+ - -bootstrap_gen6_mcp89.json
+ - -bootstrap_gen6_mcp9.json
+ - -bootstrap_gen6_mcp90.json
+ - -bootstrap_gen6_mcp91.json
+ - -bootstrap_gen6_mcp92.json
+ - -bootstrap_gen6_mcp93.json
+ - -bootstrap_gen6_mcp94.json
+ - -bootstrap_gen6_mcp95.json
+ - -creative_agent_1.json
+ - -meta_generator_mcp.json
+ -agents
+ - -agent_code_generation_backend_builder_basic_0.json
+ - -agent_code_generation_backend_builder_basic_1.json
+ - -agent_code_generation_debugger_assistant_basic_1.json
+ - -agent_code_generation_doc_generator_professional_1.json
+ - -agent_code_generation_frontend_builder_professional_0.json
+ - -agent_code_generation_frontend_builder_professional_1.json
+ - -agent_code_generation_test_writer_enterprise_0.json
+ - -agent_code_generation_test_writer_enterprise_1.json
+ - -agent_content_creation_copywriter_basic_0.json
+ - -agent_content_creation_copywriter_basic_1.json
+ - -agent_content_creation_designer_brief_professional_0.json
+ - -agent_content_creation_designer_brief_professional_1.json
+ - -agent_content_creation_email_marketer_basic_0.json
+ - -agent_content_creation_email_marketer_basic_1.json
+ - -agent_content_creation_seo_optimizer_professional_0.json
+ - -agent_content_creation_seo_optimizer_professional_1.json
+ - -agent_content_creation_social_media_enterprise_0.json
+ - -agent_content_creation_social_media_enterprise_1.json
+ - -agent_customer_support_complaint_resolver_professional_0.json
+ - -agent_customer_support_complaint_resolver_professional_1.json
+ - -agent_customer_support_faq_responder_basic_0.json
+ - -agent_customer_support_faq_responder_basic_1.json
+ - -agent_customer_support_feedback_processor_basic_0.json
+ - -agent_customer_support_feedback_processor_basic_1.json
+ - -agent_customer_support_sentiment_analyzer_enterprise_0.json
+ - -agent_customer_support_sentiment_analyzer_enterprise_1.json
+ - -agent_customer_support_ticket_triage_professional_0.json
+ - -agent_customer_support_ticket_triage_professional_1.json
+ - -agent_data_analysis_anomaly_detector_basic_0.json
+ - -agent_data_analysis_anomaly_detector_basic_1.json
+ - -agent_data_analysis_chart_generator_basic_0.json
+ - -agent_data_analysis_chart_generator_basic_1.json
+ - -agent_data_analysis_data_cleaner_professional_0.json
+ - -agent_data_analysis_data_cleaner_professional_1.json
+ - -agent_data_analysis_report_writer_enterprise_0.json
+ - -agent_data_analysis_report_writer_enterprise_1.json
+ - -agent_data_analysis_stat_analyzer_professional_0.json
+ - -agent_data_analysis_stat_analyzer_professional_1.json
+ - -agent_research_analysis_data_interpreter_enterprise_0.json
+ - -agent_research_analysis_data_interpreter_enterprise_1.json
+ - -agent_research_analysis_experiment_planner_professional_0.json
+ - -agent_research_analysis_experiment_planner_professional_1.json
+ - -agent_research_analysis_hypothesis_tester_basic_0.json
+ - -agent_research_analysis_hypothesis_tester_basic_1.json
+ - -agent_research_analysis_literature_reviewer_basic_0.json
+ - -agent_research_analysis_literature_reviewer_basic_1.json
+ -pinokio-launcher
+ - -assets
+ - - -icon.png
+ - - -icon_small.png
+ - -build
+ - - -icon.icns
+ - - -icon.ico
+ - - -icon.png
+ - - -installer.nsh
+ - - -sign.js
+ - -script
+ - - -patch.command
+ - - -zip.js
+ - -temp
+ - - -rebuild.js
+ - - -yarn.js
+ - - -bmad-methods.csv
+ - -psp
+ - - -web
+ - - -README.md
+ - - -customize_app.png
+ - - -customize_home.png
+ - - -customize_xterm.png
+ - - -install.js
+ - - -pinokio.js
+ - - -poster.jpg
+ - - -psp.gif
+ - - -reset.js
+ - - -start.js
+ - - -update.js
+ - -alexandria
+ - - -web
+ - - -pinokio.js
+ - - -install.js
+ - - -reset.js
+ - - -awaken.js
+ - - -README.md
+ - - -deploy_thirdweb.js
+ - - -manifest.json
+ - -gepeto
+ - - -icon.jpeg
+ - - -index.html
+ - - -pinokio.js
+ - - -start.js
+ - - -update.js
+ - - -pinokio_meta.json
+ - -node_modules
+ - - -@babel
+ - - -@csstools
+ - - -@eggjs
+ - - -@gar
+ - - -@hapi
+ - - -@isaacs
+ - - -@develar
+ - - -@parcel
+ - - -@malept
+ - - -@sideway
+ - - -@pkgjs
+ - - -@sindresorhus
+ - - -@szmarczak
+ - - -@tootallnate
+ - - -@types
+ - - -@npmcli
+ - - -7zip-bin
+ - - -app-builder-lib
+ - - -body-parser
+ - - -cacache
+ - - -concat-stream
+ - - -electron-builder-notarize
+ - - -execa
+ - - -express-session
+ - - -fs-move
+ - - -gray-matter
+ - - -isomorphic-git
+ - - -make-fetch-happen
+ - - -node-fetch
+ - - -pinokiod
+ - - -qrcode
+ - - -read-pkg-up
+ - - -@xterm
+ - - -@xmldom
+ - - -send
+ - - -@zkochan
+ - - -serve-static
+ - - -tar-stream
+ - - -@electron
+ - - -abbrev
+ - - -abort-controller
+ - - -agentkeepalive
+ - - -aggregate-error
+ - - -agent-base
+ - - -ajv
+ - - -ajv-keywords
+ - - -ajv-formats
+ - - -ansi-styles
+ - - -app-builder-bin
+ - - -ansi-regex
+ - - -append-field
+ - - -aproba
+ - - -argparse
+ - - -array-flatten
+ - - -are-we-there-yet
+ - - -ast-types
+ - - -async-lock
+ - - -async-retry
+ - - -async
+ - - -async-exit-hook
+ - - -asynckit
+ - - -atomically
+ - - -axios
+ - - -basic-ftp
+ - - -at-least-node
+ - - -batch
+ - - -base64-js
+ - - -better-path-resolve
+ - - -available-typed-arrays
+ - - -bl
+ - - -brace-expansion
+ - - -boolean
+ - - -buffer
+ - - -braces
+ - - -buffer-alloc
+ - - -buffer-crc32
+ - - -buffer-from
+ - - -buffer-alloc-unsafe
+ - - -bufferutil
+ - - -builder-util
+ - - -builder-util-runtime
+ - - -bytes
+ - - -busboy
+ - - -cacheable-lookup
+ - - -cacheable-request
+ - - -call-bind
+ - - -call-bound
+ - - -call-bind-apply-helpers
+ - - -balanced-match
+ - - -buffer-fill
+ - - -chromium-pickle-js
+ - - -chownr
+ - - -chalk
+ - - -clean-stack
+ - - -clean-git-ref
+ - - -callsites
+ - - -cli-spinners
+ - - -ci-info
+ - - -cliui
+ - - -clone-response
+ - - -clone
+ - - -cli-cursor
+ - - -color-name
+ - - -color-support
+ - - -combined-stream
+ - - -color-convert
+ - - -camelcase
+ - - -commander
+ - - -compare-version
+ - - -concat-map
+ - - -clear-module
+ - - -conf
+ - - -content-disposition
+ - - -content-type
+ - - -cookie
+ - - -cookie-parser
+ - - -cookie-signature
+ - - -cors
+ - - -core-util-is
+ - - -cross-fetch
+ - - -cross-dirname
+ - - -console-control-strings
+ - - -csv-parse
+ - - -cross-spawn
+ - - -crc-32
+ - - -data-uri-to-buffer
+ - - -debounce-fn
+ - - -data-urls
+ - - -decamelize
+ - - -decompress
+ - - -debug
+ - - -decompress-tar
+ - - -decimal.js
+ - - -decompress-targz
+ - - -decompress-unzip
+ - - -default-shell
+ - - -deep-extend
+ - - -defaults
+ - - -defer-to-connect
+ - - -define-properties
+ - - -delay
+ - - -define-data-property
+ - - -delayed-stream
+ - - -degenerator
+ - - -destroy
+ - - -delegates
+ - - -depd
+ - - -diff3
+ - - -diff
+ - - -dijkstrajs
+ - - -dmg-builder
+ - - -dotenv-expand
+ - - -dunder-proto
+ - - -dot-prop
+ - - -dotenv
+ - - -eastasianwidth
+ - - -electron
+ - - -ejs
+ - - -ee-first
+ - - -electron-builder
+ - - -electron-notarize
+ - - -electron-builder-squirrel-windows
+ - - -electron-publish
+ - - -electron-store
+ - - -electron-progressbar
+ - - -electron-window-state
+ - - -electron-winstaller
+ - - -encodeurl
+ - - -detect-libc
+ - - -encoding
+ - - -detect-node
+ - - -end-of-stream
+ - - -env-paths
+ - - -err-code
+ - - -eol
+ - - -emoji-regex
+ - - -error-ex
+ - - -es-define-property
+ - - -es-set-tostringtag
+ - - -es-object-atoms
+ - - -es6-promise
+ - - -es-errors
+ - - -escalade
+ - - -es6-error
+ - - -escodegen
+ - - -escape-html
+ - - -esprima
+ - - -escape-string-regexp
+ - - -estraverse
+ - - -entities
+ - - -event-target-shim
+ - - -etag
+ - - -events
+ - - -eventsource
+ - - -expand-template
+ - - -express
+ - - -exponential-backoff
+ - - -extend
+ - - -extend-shallow
+ - - -fake-useragent
+ - - -fast-deep-equal
+ - - -fast-json-stable-stringify
+ - - -fast-printf
+ - - -extract-zip
+ - - -fast-sha256
+ - - -fast-uri
+ - - -fd-slicer2
+ - - -fd-slicer
+ - - -fastq
+ - - -filelist
+ - - -fill-range
+ - - -finalhandler
+ - - -find-up
+ - - -flat
+ - - -follow-redirects
+ - - -flushwritable
+ - - -for-each
+ - - -form-data
+ - - -forwarded
+ - - -fresh
+ - - -fs-constants
+ - - -fs-minipass
+ - - -fs.realpath
+ - - -gauge
+ - - -get-caller-file
+ - - -get-intrinsic
+ - - -get-proto
+ - - -function-bind
+ - - -get-ready
+ - - -get-stream
+ - - -github-from-package
+ - - -get-uri
+ - - -global-agent
+ - - -glob-gitignore
+ - - -globalthis
+ - - -go-get-folder-size
+ - - -gopd
+ - - -got
+ - - -graceful-fs
+ - - -has-flag
+ - - -growly
+ - - -has-property-descriptors
+ - - -has-symbols
+ - - -has-tostringtag
+ - - -has-unicode
+ - - -hasown
+ - - -hosted-git-info
+ - - -html-encoding-sniffer
+ - - -http-cache-semantics
+ - - -http-errors
+ - - -http-proxy
+ - - -http-proxy-agent
+ - - -http-proxy-middleware
+ - - -http2-wrapper
+ - - -https
+ - - -humanize-ms
+ - - -https-proxy-agent
+ - - -ieee754
+ - - -ignore
+ - - -imurmurhash
+ - - -indent-string
+ - - -iconv-lite
+ - - -infer-owner
+ - - -inflight
+ - - -ip-address
+ - - -ini
+ - - -inherits
+ - - -ipaddr.js
+ - - -is-arrayish
+ - - -is-docker
+ - - -is-callable
+ - - -is-core-module
+ - - -is-extendable
+ - - -is-fullwidth-code-point
+ - - -is-glob
+ - - -is-extglob
+ - - -is-lambda
+ - - -is-interactive
+ - - -is-natural-number
+ - - -is-number
+ - - -is-obj
+ - - -is-plain-object
+ - - -is-potential-custom-element-name
+ - - -is-plain-obj
+ - - -is-stream
+ - - -is-typed-array
+ - - -is-windows
+ - - -is-wsl
+ - - -is-unicode-supported
+ - - -isarray
+ - - -isbinaryfile
+ - - -isexe
+ - - -jackspeak
+ - - -jimini
+ - - -jiti
+ - - -joi
+ - - -jake
+ - - -js-tokens
+ - - -js-yaml
+ - - -jsdom
+ - - -json-parse-even-better-errors
+ - - -json-schema-typed
+ - - -json-stringify-safe
+ - - -json-schema-traverse
+ - - -json-buffer
+ - - -json5
+ - - -jsonfile
+ - - -key-store
+ - - -keyv
+ - - -kind-of
+ - - -kleur
+ - - -kill-sync
+ - - -lazy-val
+ - - -lines-and-columns
+ - - -lodash
+ - - -lodash.escaperegexp
+ - - -locate-path
+ - - -lodash.isequal
+ - - -log-symbols
+ - - -lru-cache
+ - - -esutils
+ - - -make-array
+ - - -lowercase-keys
+ - - -math-intrinsics
+ - - -marked
+ - - -media-typer
+ - - -matcher
+ - - -methods
+ - - -merge-descriptors
+ - - -mime
+ - - -mime-db
+ - - -micromatch
+ - - -mime-types
+ - - -mimic-response
+ - - -minimist
+ - - -eventemitter3
+ - - -mimic-fn
+ - - -minimisted
+ - - -minipass
+ - - -minipass-collect
+ - - -minipass-fetch
+ - - -minipass-flush
+ - - -minimatch
+ - - -minipass-pipeline
+ - - -minipass-sized
+ - - -mkdirp
+ - - -mkdirp-classic
+ - - -ms
+ - - -minizlib
+ - - -multer
+ - - -napi-build-utils
+ - - -netmask
+ - - -node-abi
+ - - -negotiator
+ - - -node-api-version
+ - - -node-downloader-helper
+ - - -node-gradio-client
+ - - -node-gyp
+ - - -node-gyp-build
+ - - -nopt
+ - - -normalize-package-data
+ - - -normalize-path
+ - - -normalize-url
+ - - -npmlog
+ - - -nwsapi
+ - - -object-keys
+ - - -object-inspect
+ - - -on-finished
+ - - -once
+ - - -object-assign
+ - - -on-headers
+ - - -ora
+ - - -p-cancelable
+ - - -p-limit
+ - - -p-finally
+ - - -p-timeout
+ - - -p-map
+ - - -p-try
+ - - -pac-resolver
+ - - -pako
+ - - -package-json-from-dist
+ - - -parse-json
+ - - -p-wait-for
+ - - -parse5
+ - - -parseurl
+ - - -parent-module
+ - - -path-exists
+ - - -path-is-absolute
+ - - -path-parse
+ - - -path-key
+ - - -path-scurry
+ - - -path-to-regexp
+ - - -file-type
+ - - -pe-library
+ - - -pend
+ - - -pdrive
+ - - -picocolors
+ - - -picomatch
+ - - -pify
+ - - -pinkie-promise
+ - - -pinkie
+ - - -pkg-up
+ - - -plist
+ - - -portfinder-cp
+ - - -possible-typed-array-names
+ - - -pngjs
+ - - -process
+ - - -promise-inflight
+ - - -process-nextick-args
+ - - -progress
+ - - -proxy-agent
+ - - -proxy-addr
+ - - -proxy-from-env
+ - - -pseudomap
+ - - -psl
+ - - -pump
+ - - -punycode
+ - - -qs
+ - - -querystring
+ - - -random-bytes
+ - - -querystringify
+ - - -random-seed
+ - - -random-useragent
+ - - -range-parser
+ - - -quick-lru
+ - - -read-binary-file-arch
+ - - -proc-log
+ - - -readable-stream
+ - - -rename-overwrite
+ - - -require-directory
+ - - -resedit
+ - - -resolve
+ - - -resolve-alpn
+ - - -resolve-from
+ - - -responselike
+ - - -restore-cursor
+ - - -retry
+ - - -reusify
+ - - -rimraf
+ - - -roarr
+ - - -rrweb-cssom
+ - - -safe-buffer
+ - - -safe-stable-stringify
+ - - -rxjs
+ - - -safer-buffer
+ - - -sanitize-filename
+ - - -sax
+ - - -require-main-filename
+ - - -saxes
+ - - -semiver
+ - - -semver
+ - - -semver-compare
+ - - -section-matter
+ - - -shebang-command
+ - - -set-function-length
+ - - -setprototypeof
+ - - -set-blocking
+ - - -shebang-regex
+ - - -shell-env
+ - - -shell-path
+ - - -shellwords
+ - - -sha.js
+ - - -side-channel-list
+ - - -signal-exit
+ - - -side-channel
+ - - -simple-concat
+ - - -side-channel-weakmap
+ - - -side-channel-map
+ - - -simple-update-notifier
+ - - -socks
+ - - -simple-get
+ - - -smart-buffer
+ - - -source-map
+ - - -source-map-support
+ - - -spdx-exceptions
+ - - -spdx-correct
+ - - -spdx-license-ids
+ - - -stat-mode
+ - - -spdx-expression-parse
+ - - -ssri
+ - - -statuses
+ - - -std-env
+ - - -streamifier
+ - - -string_decoder
+ - - -sprintf-js
+ - - -string-width
+ - - -streamsearch
+ - - -strip-ansi-cjs
+ - - -string-width-cjs
+ - - -strip-ansi
+ - - -strip-bom-string
+ - - -strip-json-comments
+ - - -sudo-prompt-programfiles-x86
+ - - -strip-dirs
+ - - -sumchecker
+ - - -supports-color
+ - - -symbol-tree
+ - - -symlink-dir
+ - - -supports-preserve-symlinks-flag
+ - - -systeminformation
+ - - -strip-eof
+ - - -tar
+ - - -tar-fs
+ - - -temp-file
+ - - -tinyglobby
+ - - -tiny-typed-emitter
+ - - -tmp
+ - - -through
+ - - -to-regex-range
+ - - -tmp-promise
+ - - -toasted-notifier
+ - - -prebuild-install
+ - - -to-buffer
+ - - -tr46
+ - - -require-from-string
+ - - -toidentifier
+ - - -tslib
+ - - -tweetnacl
+ - - -tweetnacl-util
+ - - -truncate-utf8-bytes
+ - - -tunnel-agent
+ - - -type-fest
+ - - -type-is
+ - - -typed-array-buffer
+ - - -twitter-api-v2
+ - - -uid-safe
+ - - -undici-types
+ - - -typedarray
+ - - -unique-filename
+ - - -unbzip2-stream
+ - - -unique-slug
+ - - -unpipe
+ - - -universalify
+ - - -url-parse
+ - - -uri-js
+ - - -utf8-byte-length
+ - - -util.inherits
+ - - -uuid
+ - - -utils-merge
+ - - -util-deprecate
+ - - -wait-on
+ - - -wcwidth
+ - - -whatwg-encoding
+ - - -whatwg-mimetype
+ - - -webidl-conversions
+ - - -validate-npm-package-license
+ - - -whatwg-url
+ - - -which-module
+ - - -which
+ - - -wide-align
+ - - -wrap-ansi
+ - - -which-typed-array
+ - - -wrappy
+ - - -ws
+ - - -xmlbuilder
+ - - -xml-name-validator
+ - - -wrap-ansi-cjs
+ - - -xtend
+ - - -xterm
+ - - -xterm-addon-fit
+ - - -xterm-addon-serialize
+ - - -xmlchars
+ - - -y18n
+ - - -yallist
+ - - -xterm-headless
+ - - -yargs
+ - - -yauzl
+ - - -yaml
+ - - -yargs-unparser-custom-flag
+ - - -yazl
+ - - -yocto-queue
+ - - -vary
+ - - -yargs-parser
+ - - -7zip-min-win-asar-support
+ - - -accepts
+ - - -compressing
+ - - -copy-paste
+ - - -cpr
+ - - -cssstyle
+ - - -decompress-response
+ - - -decompress-tarbz2
+ - - -dir-compare
+ - - -requires-port
+ - - -w3c-xmlserializer
+ - - -express-http-proxy-cp
+ - - -foreground-child
+ - - -glob
+ - - -http-terminator
+ - - -lzma-native
+ - - -make-dir
+ - - -electron-updater
+ - - -fs-extra
+ - - -npm-run-path
+ - - -postject
+ - - -promise-retry
+ - - -raw-body
+ - - -rc
+ - - -read-pkg
+ - - -seek-bzip
+ - - -serialize-error
+ - - -socks-proxy-agent
+ - - -temp
+ - - -tiny-async-pool
+ - - -tough-cookie
+ - - -onetime
+ - - -p-locate
+ - - -pac-proxy-agent
+ - - -@homebridge
+ - - -@asamuzakjp
+ - -web
+ - - -public
+ - - -views
+ - - -config.json
+ - -LICENSE
+ - -README.md
+ - -RELEASE.md
+ - -chmod.js
+ - -config.js
+ - -full.js
+ - -icon-old.png
+ - -icon2.png
+ - -install.png
+ - -main.js
+ - -minimal.js
+ - -preload.js
+ - -prompt.html
+ - -splash.html
+ - -updater.js
+ - -bun.lock
+ - -bmad-methods.csv
+ - -CLAUDE.md
+ - -@CLAUDE.md
+ - -linux_build.sh
+ - -package.json
+ - -package-lock.json
+ -AGENT-MARKETPLACE-README.md
+ -AUTONOMOUS-ADAM-GUIDE.md
+ -AUTONOMOUS-ADAM-INDEX.md
+ -AUTONOMOUS-QUICKSTART.md
+ -AUTONOMOUS-SETUP-README.md
+ -AUTONOMY-COMPLETE.txt
+ -BLOWER_SUMMARY.md
+ -DELIVERY_SUMMARY.txt
+ -DEPLOYMENT-GUIDE.md
+ -GUMROAD-INTEGRATION-GUIDE.md
+ -MULTI-PLATFORM-GUIDE.md
+ -README.md
+ -START-HERE-AUTONOMOUS-ADAM.md
+ -STRIPE-AND-GUMROAD-README.md
+ -STRIPE-INTEGRATION-GUIDE.md
+ -STRIPE-INTEGRATION-SUMMARY.txt
+ -WHATis.md
+ -agent-marketplace.json
+ -agent_marketplace_generator.py
+ -bootstrap_loop.py
+ -creative_agent_factory.py
+ -creative_swarm_bootstrap.py
+ -gumroad_config.py
+ -gumroad_monitor.py
+ -gumroad_publisher.py
+ -json_watcher.py
+ -mcp_factory.py
+ -pinokio_integration.py
+ -platform_orchestrator.py
+ -setup_autonomous_adam.sh
+ -start.sh
+ -stripe_config.py
+ -stripe_monitor.py
+ -stripe_publisher.py
+ -test_agent_marketplace.py
+ -test_autonomous_setup.py
+ -test_gumroad_integration.py
+ -test_stripe_integration.py
+ -alchemical_json_watcher.py
+ -alchemical_mcp_generator.py
+ -mcp-schema.json
+ -__pycache__
+ - -mcp_factory.cpython-313.pyc
+ -gitingest.txt
